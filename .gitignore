@@ -1,0 +1,4 @@
+*.jks
+senha.txt
+.env
+*.apk

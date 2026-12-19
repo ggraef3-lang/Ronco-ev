@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Ronco EV</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icone.png"><link rel="apple-touch-icon" href="icone.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ronco EV"><meta name="theme-color" content="#3a080b"><meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--sel:#c3161c;color-scheme:dark;--bg:#3a080b;--ink:#fff;--face:#150304;--mark:#fbeeee;--red:#ff4a4a;--low:#1f0507;--lowink:#fbeeee;--line:#7d5557}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.45 "Roboto Condensed","sans-serif-condensed",Roboto,sans-serif;overflow-x:clip}
+button,input{font:inherit}button{min-height:48px;border-radius:8px;border:2px solid;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.in{max-width:1040px;margin:auto;padding:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#vr{display:grid;grid-template-columns:64px 1fr 64px;align-items:center;text-align:center;margin-top:12px}#vr button{background:transparent;color:var(--ink);font-size:28px;font-weight:700;line-height:1;height:56px}#vr b{font-size:22px}
+#rl{margin:12px 0 0;font-size:16px}#rl b{font-weight:700}
+#rel{margin-bottom:30px}#rel .cab2{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}#rel .cab2 button{width:48px;background:transparent;color:inherit;border-color:var(--line);font-size:22px;line-height:1}#rel .cab2 button:disabled{opacity:.35}
+#rel .dois2{display:grid;grid-template-columns:1fr 1fr}#rel .dois2 p,#rel .qt p{margin:0}#rel .dois2 b{display:block;font-size:30px;line-height:1.1}#rel .dois2 span{display:flex;align-items:center}#rel .dois2 span:before{content:'';width:12px;height:12px;border-radius:3px;margin-right:7px;background:var(--red)}#rel .dois2 p+p span:before{background:var(--lowink)}
+.fx{display:flex;height:18px;border-radius:5px;overflow:hidden;background:var(--line);margin:12px 0}.fx i{display:block;height:100%;background:var(--red)}.fx i+i{background:var(--lowink)}
+#rel .qt{display:grid;grid-template-columns:1fr 1fr;grid-gap:10px 16px;margin-bottom:16px}#rel .qt b{display:block;font-size:20px}#rel .qt span{font-size:15px}
+#rdias div.l{display:grid;grid-template-columns:52px 1fr 92px;align-items:center;grid-gap:10px;font-size:15px}#rdias .fx{margin:5px 0;height:12px;background:transparent}#rdias em{font-style:normal;text-align:right}
+#rel .ac{display:grid;grid-template-columns:1fr 1fr;grid-gap:10px;margin-top:14px}#rel .ac button+button{background:transparent;color:inherit;border-color:var(--line)}.aj #rmsg,.aj #rnota{margin:10px 0 0;font-size:15px}
+@media(min-width:680px){#rel .qt{grid-template-columns:repeat(3,1fr)}}
+#aut{margin-top:14px;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:var(--low);color:var(--lowink)}#aut b{line-height:1}
+#aut p{margin:0}#aut .dd{display:grid;grid-template-columns:1fr 1fr}#aut .dd span{display:block;font-size:15px;margin-top:4px}#aut b{font-size:30px;margin:0}#apc{font-weight:700}#aut .tr{position:relative;height:12px;margin:10px 0 8px;border-radius:6px;background:var(--line);overflow:hidden}#aut .tr i{position:absolute;left:0;top:0;bottom:0;background:var(--lowink)}#aut.baixa{border-color:var(--red)}#aut.baixa .tr i{background:var(--red)}#aut .tr u{position:absolute;top:0;bottom:0;width:3px;background:var(--red)}
+#aut small{display:block;font-size:15px}
+h1{font-size:24px;line-height:1.1;margin:0}#est{margin:2px 0 12px}
+.real #ped,.real #auto{display:none}.anda .aj{display:none}#trava{display:none;margin:14px 0 0}.anda #trava{display:block}
+#aviso{position:fixed;top:0;left:0;right:0;bottom:0;z-index:9;background:var(--bg);overflow:auto}#aviso .in{max-width:640px;padding-top:6vh}#aviso h2{font-size:30px;line-height:1.1;margin:0 0 12px}#aviso li{margin-bottom:10px}#aviso ul{padding-left:20px}#aviso button{width:100%;background:#fff;color:#17100f;border-color:#fff;font-weight:700;font-size:20px}
+.cab{display:grid;gap:14px}
+#tac{display:block;width:100%;max-width:400px;margin:auto}
+#tac text{font-family:inherit;text-anchor:middle;fill:var(--mark);font-weight:700}
+#liga{width:100%;background:#fff;color:#17100f;border-color:#fff;font-weight:700;font-size:20px}
+#liga[aria-pressed=true]{background:transparent;color:#fff}
+.ped{display:grid;grid-template-columns:1fr 2fr;gap:12px;margin-top:12px}
+.ped button{height:150px;position:relative;overflow:hidden;background:#17100f;color:#fff;border-color:#17100f;font-size:20px;font-weight:700;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.ped i{opacity:.75;position:absolute;left:0;right:0;bottom:0;height:0;background:var(--sel)}
+.ped span{position:relative;pointer-events:none}.ped small{display:block;font-size:14px;font-weight:500}
+#auto{width:100%;margin-top:12px;background:transparent;color:#fff}
+@media(min-width:680px){.cab{grid-template-columns:1.1fr 1fr;align-items:center;gap:32px}}
+</style>
+<div id="aviso" hidden><div class="in"><h2>Antes de ligar</h2><ul>
+<li>O som toca só dentro do carro. Mantenha um volume que deixe ouvir sirenes, buzinas e alertas do painel.</li>
+<li>Ajuste tudo com o carro parado. Em movimento, os ajustes ficam escondidos.</li>
+<li>Deixe o celular num suporte, com esta tela aberta. Se você trocar de aplicativo ou bloquear o celular, o som para.</li>
+<li>A marcha e o giro são imaginários. Use sempre o velocímetro do carro.</li>
+<li>A localização serve só para medir a velocidade. Ela fica no seu celular: não é enviada nem guardada.</li></ul><button id="ok">Entendi</button></div></div><main><div class="in"><h1>Ronco EV</h1><p id="est" role="status">Iniciando</p><div class="cab">
+<svg id="tac" viewBox="0 0 400 372" role="img" aria-label="Painel virtual"></svg>
+<div><button id="liga" aria-pressed="false">Ligar o motor</button>
+<p id="trava">Ajustes liberados com o carro parado.</p><div id="vr"><button id="vme" aria-label="Diminuir o ronco">−</button><span>Volume do ronco <b id="vtx"></b></span><button id="vma" aria-label="Aumentar o ronco">+</button></div><p id="rl" hidden></p><div id="aut" hidden><div class="dd"><p><b id="atr"></b><span>percorridos</span></p><p><b id="akm"></b><span>restantes</span></p></div><div class="tr"><i id="abar"></i><u id="ares"></u></div><small id="apc"></small><small id="atx"></small></div><div class="ped" id="ped"><button id="freio"><i></i><span>Freio</span></button>
+<button id="acel"><i></i><span>Acelerador<small>segure; mais alto, mais fundo</small></span></button></div>
+<button id="auto" aria-pressed="false">Fazer um trajeto de teste (30 s)</button></div>
+</div></div>
+<style>
+.aj{background:var(--low);color:var(--lowink)}.aj .in{padding-block:26px 36px}
+.aj :focus-visible{outline-color:var(--red)}
+.aj h2{font-size:21px;margin:0 0 10px;line-height:1.15}
+.duo{display:grid;gap:28px}@media(min-width:680px){.duo{grid-template-columns:1fr 1fr}}
+.op{display:grid;gap:8px}.op.tres{grid-template-columns:repeat(3,1fr);margin-bottom:20px}
+.op button{background:transparent;color:inherit;border-color:var(--line);text-align:left;padding:8px 14px;font-weight:700}
+.op.dois{grid-template-columns:1fr 1fr;margin-bottom:8px}.op.dois button{padding:8px 10px}.aj label.c+h2{margin-top:14px}.c input{flex:none;margin:0 12px 0 0}
+.cores{display:flex;justify-content:space-between;max-width:360px;margin:0 0 18px}.cores button{width:42px;height:42px;min-height:42px;border-radius:50%;border:3px solid var(--low);box-shadow:0 0 0 2px var(--line);padding:0}.cores [aria-pressed=true]{box-shadow:0 0 0 4px var(--lowink)}
+.aj select{display:block;width:100%;height:48px;margin-top:6px;padding:0 10px;font:inherit;border:2px solid var(--line);border-radius:8px;background:var(--low);color:inherit}.bt{width:100%;background:var(--sel);border-color:var(--sel);color:#fff;font-weight:700}.b2{width:100%;margin-top:10px;background:transparent;color:inherit;border-color:var(--line)}#amed{margin:22px 0}#mhis div{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line);font-size:16px}#mhis div b{font-size:18px}.aj #amsg{margin:8px 0 16px;font-size:15px;min-height:23px}.aj input[type=number],.aj input[type=text]{display:block;width:100%;height:48px;margin-top:6px;padding:0 12px;border:2px solid var(--line);border-radius:8px;background:transparent;color:inherit;font-size:17px}
+.op.tres button{text-align:center;padding:6px}
+.op small{display:block;font-weight:500;font-size:15px}
+.op [aria-pressed=true]{background:var(--sel);border-color:var(--sel);color:#fff}
+.aj label{display:block;margin-bottom:14px}.aj input[type=range]{display:block;width:100%;height:44px;margin:0;accent-color:var(--red)}
+.aj label.c{display:flex;align-items:center;min-height:44px}.c input{width:24px;height:24px;accent-color:var(--red)}
+.aj p{max-width:65ch;margin:22px 0 0}
+</style>
+<section class="aj"><div class="in"><div id="rel"><h2>Relatório</h2>
+<div class="cab2"><button id="rant" aria-label="Dia anterior">‹</button><strong id="rdia"></strong><button id="rpro" aria-label="Próximo dia">›</button></div>
+<div class="dois2"><p><b id="rr"></b><span>rodando</span></p><p><b id="rp2"></b><span>parado</span></p></div><div class="fx" id="rbar"><i></i><i></i></div>
+<div class="qt"><p><b id="rkm"></b><span>percorridos</span></p><p><b id="rtop"></b><span>velocidade máxima</span></p><p><b id="rmed"></b><span>média rodando</span></p><p><b id="rger"></b><span>média com as paradas</span></p><p><b id="rn"></b><span>paradas (1 min ou mais)</span></p><p><b id="rmx"></b><span>maior parada</span></p></div>
+<p id="rf" style="margin:0 0 14px;font-size:15px"></p><div id="rdias"></div><div class="ac"><button id="rcop" class="bt">Copiar relatório</button><button id="rdel">Apagar tudo</button></div>
+<p id="rmsg" role="status"></p><p id="rnota">Conta só com o app aberto e sinal de GPS. O que ficou de fora aparece como sem registro. O histórico guarda 31 dias, só neste aparelho.</p></div><div class="duo">
+<div><h2>Motor</h2><div class="op" id="motores"></div>
+<h2 style="margin-top:22px">Sua tela</h2><div class="cores" id="cores" role="group" aria-label="Cor do painel"></div>
+<div class="op dois" id="paineis" style="margin-bottom:20px"></div>
+<label for="nome">Nome no painel<input id="nome" type="text" maxlength="18" autocomplete="off" placeholder="Ex.: Meu Dolphin"></label></div>
+<div><h2>Autonomia</h2>
+<label class="c" for="aon"><input id="aon" type="checkbox">Mostrar a autonomia no painel</label><div id="acfg" hidden><p style="margin:0 0 14px">Funciona só com o GPS do celular, mesmo em carro sem central.</p>
+<label for="amod">Carro<select id="amod"></select></label>
+<div id="agas" hidden><label for="atq">Tanque (litros)<input id="atq" type="number" inputmode="decimal" min="5" max="200" step="0.1"></label><label for="akml">Quantos km faz por litro (se atualiza com a sua média)<input id="akml" type="number" inputmode="decimal" min="2" max="40" step="0.1"></label></div>
+<div id="amed" hidden><h2>Média por abastecimento</h2><div class="op dois" id="metodos" style="margin-bottom:12px"></div>
+<p id="mexp" style="margin:0 0 12px"></p><p id="mest" style="margin:0 0 12px;font-weight:700"></p>
+<button id="mres" class="bt" style="margin-bottom:14px">Acendeu a reserva</button>
+<label for="mlit">Litros que você colocou<input id="mlit" type="number" inputmode="decimal" min="0" max="200" step="0.01" placeholder="Ex.: 38,5"></label>
+<label for="mkm">Km no parcial do carro<input id="mkm" type="number" inputmode="decimal" min="0" max="3000" step="0.1" placeholder="Vazio: usa os km do GPS"></label>
+<button id="mche" class="bt">Enchi o tanque</button><button id="mpar" class="b2">Abasteci sem encher</button>
+<p id="mmsg" role="status" style="margin:10px 0"></p><div id="mhis"></div><button id="mdes" class="b2" hidden>Desfazer o último registro</button></div>
+<div id="aout" hidden><label for="acap">Bateria útil (kWh)<input id="acap" type="number" inputmode="decimal" min="5" max="200" step="0.1"></label><label for="aalc">Autonomia com 100% (km)<input id="aalc" type="number" inputmode="numeric" min="30" max="1500"></label></div>
+<label for="apct"><span><span id="anm"></span> no painel do carro: <strong id="apv"></strong></span><input id="apct" type="range" min="1" max="100"></label>
+<button id="asal" class="bt"></button><p id="amsg" role="status"></p>
+<button id="azer" class="bt" style="margin-bottom:16px">Zerar km percorridos</button>
+<label for="ameta">Quantos km você ainda vai rodar?<input id="ameta" type="number" inputmode="numeric" min="0" max="2000" placeholder="Opcional"></label>
+<label for="arv">Reserva: <strong id="arvv"></strong><input id="arv" type="range" min="5" max="40" step="5"></label>
+<label class="c" for="aar"><input id="aar" type="checkbox">Ar-condicionado ligado</label></div>
+<h2>Turbo e compressor</h2><div class="op dois" id="sopros"></div>
+<label class="c" for="flu"><input id="flu" type="checkbox" checked>Flutter: faz “tututu” ao soltar o pedal, no lugar do espirro</label>
+<h2>De onde vem a velocidade</h2><div class="op dois" id="fontes" style="margin-bottom:20px"></div>
+<h2>Resposta</h2><div class="op tres" id="modos"></div>
+<label for="vol">Volume do ronco<input id="vol" type="range" min="0" max="100" value="60"></label>
+<p style="margin:0 0 18px;font-size:15px">Este volume mexe só no ronco. Já o botão de volume do celular mexe no ronco e na música juntos. Para tocar com o Spotify, abra a música primeiro e depois ligue o ronco aqui.</p>
+<label for="grave">Grave<input id="grave" type="range" min="0" max="100" value="50"></label>
+<label for="brilho">Escape aberto<input id="brilho" type="range" min="0" max="100" value="50"></label>
+<label class="c" for="pop"><input id="pop" type="checkbox" checked>Estouros ao soltar o pedal</label></div></div>
+<p>“GPS” segue a velocidade real e funciona em qualquer carro. “Teste” simula o carro com os pedais da tela. Para abrir como aplicativo no iPhone: toque em Compartilhar e depois em Adicionar à Tela de Início.</p>
+</div></section></main>
+<script>{
+const $=i=>document.getElementById(i),cl=(x,a,b)=>Math.min(b,Math.max(a,x));
+// fase: posição de cada explosão no ciclo (0 a 1); peso: força de cada uma
+const M=[
+{id:'v8',n:'V8 americano',d:'Grave, com marcha lenta embolada',idle:750,red:6500,f:[0,.125,.25,.375,.5,.625,.75,.875],p:[1,.45,.5,1,.48,1,.95,.42],q:26,t:1500},
+{id:'v10',n:'V10 aspirado',d:'Agudo e gritado em giro alto',idle:950,red:8700,f:[0,.1,.2,.3,.4,.5,.6,.7,.8,.9],p:[1,.82,1,.8,.97,.85,1,.8,.98,.83],q:46,t:2600},
+{id:'b6',n:'Seis cilindros',d:'Metálico e cheio',idle:850,red:7800,f:[0,1/6,2/6,.5,4/6,5/6],p:[1,.75,.95,.78,1,.72],q:34,t:2000},
+{id:'rot',n:'Rotativo',d:'Marcha lenta picotada, giro muito alto',idle:900,red:9000,f:[0,.25,.5,.75],p:[1,.4,.8,.3],q:42,t:2500,brap:1},
+{id:'t4',n:'Quatro cilindros',d:'Rouco, bom com turbo',idle:850,red:7000,f:[0,.25,.5,.75],p:[1,.86,.94,.82],q:24,t:1700},
+{id:'ev',n:'Futurista',d:'Não imita motor: zumbido de nave',idle:600,red:8000,h:{6:1,9:.6,12:.5,18:.3,24:.22,36:.12},q:30,t:2200}];
+const MD=[{id:'conf',n:'Conforto',s:-.14,g:.6},{id:'sport',n:'Esportivo',s:0,g:.85},{id:'pista',n:'Pista',s:.09,g:1}];
+// sopro: n = quantas turbinas, sobe = rapidez para encher, f = agudo do assobio
+const IN=[{id:'asp',n:'Aspirado',d:'Sem sopro'},{id:'tur',n:'Turbo',d:'Demora e enche',k:1,sobe:1.5,f:1},{id:'bit',n:'Biturbo',d:'Enche rápido',k:2,sobe:3,f:1.3},{id:'sup',n:'Supercharger',d:'Zune junto com o giro'}];
+const FO=[{id:'gps',n:'GPS'},{id:'demo',n:'Teste'}];
+const CO=[{id:'verm',n:'Vermelho',c:['#3a080b','#150304','#fbeeee','#ff4a4a','#1f0507','#fbeeee','#7d5557','#c3161c']},
+{id:'azul',n:'Azul',c:['#08224f','#030b1c','#eef5ff','#45b0ff','#04112a','#eef5ff','#48628c','#1766c4']},
+{id:'verde',n:'Verde',c:['#08331f','#03120b','#effff6','#4fe690','#041a10','#effff6','#3f7259','#0d7646']},
+{id:'roxo',n:'Roxo',c:['#2b0c49','#10041c','#f8f0ff','#d58aff','#170627','#f8f0ff','#6d4f8a','#7d2fc2']},
+{id:'amar',n:'Amarelo',c:['#2a2410','#0d0b04','#fffbea','#ffd21f','#151207','#fffbea','#756a42','#8a6a00']},
+{id:'noite',n:'Noite',c:['#0b0c26','#05060f','#e9f7ff','#ff4b7d','#070818','#e9f7ff','#474b78','#b81d55']},
+{id:'prata',n:'Prata',c:['#2d3238','#f1f3f4','#15181b','#d8201b','#1a1d21','#f1f3f4','#69727c','#5b6672']}];
+const PA=[{id:'pon',n:'Ponteiro'},{id:'dig',n:'Digital'},{id:'min',n:'Limpo'},{id:'cor',n:'Corrida'}];
+const VA=['bg','face','mark','red','low','lowink','line','sel'];
+const TOP=[55,90,130,175,230],VMAX=180;
+let cfg={m:'v8',r:'sport',vol:60,grave:50,brilho:50,pop:true,i:'tur',flu:true,fixo:true,ref:null,co:'verm',pa:'pon',nome:'',fo:'gps'};
+try{const s=JSON.parse(localStorage.getItem('ronco1'))||{};
+ if(M.some(x=>x.id===s.m))cfg.m=s.m;if(MD.some(x=>x.id===s.r))cfg.r=s.r;
+ for(const k of['vol','grave','brilho'])if(Number.isFinite(s[k]))cfg[k]=cl(s[k],0,100);
+ if(IN.some(x=>x.id===s.i))cfg.i=s.i;if(CO.some(x=>x.id===s.co))cfg.co=s.co;if(PA.some(x=>x.id===s.pa))cfg.pa=s.pa;if(typeof s.nome==='string')cfg.nome=s.nome.slice(0,18);if(FO.some(x=>x.id===s.fo))cfg.fo=s.fo;if(Number.isFinite(s.ref))cfg.ref=cl(s.ref,-100,0);for(const k of['pop','flu','fixo'])if(typeof s[k]==='boolean')cfg[k]=s[k]}catch{}
+const salva=()=>{try{localStorage.setItem('ronco1',JSON.stringify(cfg))}catch{}};
+const mot=()=>M.find(x=>x.id===cfg.m),mod=()=>MD.find(x=>x.id===cfg.r),ind=()=>IN.find(x=>x.id===cfg.i);
+let on=false,v=0,g=0,rpm=0,thr=0,brk=0,pedal=0,freio=0,auto=-1,corte=0,boost=0,pico=0,src='demo',real={v:0,p:0,n:0,t:0,a:0,ida:1e6,perm:true},A=null,ant=0;
+
+// ---------- navegador: GPS e tela ligada ----------
+let fonteAt='demo',wid=null,gk=0,gn=0,gt=0,negado=false,ult=null,luz=null;
+const metros=(a,b)=>{const q=Math.PI/180,x=(b.lon-a.lon)*q*Math.cos((a.lat+b.lat)*q/2),y=(b.lat-a.lat)*q;return Math.hypot(x,y)*6371000};
+function ponto(p){const c=p.coords,t=performance.now(),at={lat:c.latitude,lon:c.longitude,t:p.timestamp};let k=null;
+ if(Number.isFinite(c.speed)&&c.speed>=0)k=c.speed*3.6;
+ else if(ult&&c.accuracy<30&&at.t-ult.t>400){k=metros(ult,at)/(at.t-ult.t)*3600;if(k<6)k=0}
+ ult=at;negado=false;if(k===null||k>300)return;gk=k<1.5?0:k;gt=t;gn++}
+function gps(q){if(wid!==null){navigator.geolocation.clearWatch(wid);wid=null}ult=null;
+ if(q&&navigator.geolocation)wid=navigator.geolocation.watchPosition(ponto,e=>{if(e.code===1)negado=true},{enableHighAccuracy:true,maximumAge:0,timeout:20000});else if(q)negado=true}
+async function tela(q){try{if(q&&!luz&&navigator.wakeLock){luz=await navigator.wakeLock.request('screen');luz.addEventListener('release',()=>luz=null)}else if(!q&&luz)await luz.release()}catch{}}
+const Nativo={fonte(f){fonteAt=f;gps(f==='gps')},ligado(q){tela(q)}};
+try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch{}
+
+// ---------- som ----------
+function onda(c,m,bri){const N=220,re=new Float32Array(N),im=new Float32Array(N);
+ for(let n=1;n<N;n++){if(m.h){im[n]=m.h[n]||0;continue}
+  const e=Math.exp(-n/(m.q*bri))/(1+n*.02);
+  m.f.forEach((f,k)=>{const a=2*Math.PI*n*(f+(k%3-1)*.004);re[n]+=m.p[k]*e*Math.cos(a);im[n]+=m.p[k]*e*Math.sin(a)})}
+ return c.createPeriodicWave(re,im)}
+function monta(c){const G=x=>{const n=c.createGain();n.gain.value=x;return n},
+ F=(t,f,q,d)=>{const n=c.createBiquadFilter();n.type=t;n.frequency.value=f;n.Q.value=q;n.gain.value=d||0;return n};
+ const a={c,o1:c.createOscillator(),o2:c.createOscillator(),g1:G(0),g2:G(0),sh:c.createWaveShaper(),
+  corpo:F('peaking',110,1,6),esc:F('peaking',420,1.4,5),lp:F('lowpass',900,.8),hp:F('highpass',32,.7),niv:G(0),vol:G(0),
+  rg:G(0),pulso:G(0),tg:G(0),tf:F('bandpass',3000,12),w1:c.createOscillator(),w2:c.createOscillator(),wg:G(0),w2g:G(0),sc:c.createOscillator(),sg:G(0),pg:G(1),sb:G(1.15)};
+ const cv=new Float32Array(1025);for(let i=0;i<1025;i++)cv[i]=Math.tanh(2.2*(i/512-1));a.sh.curve=cv;a.sh.oversample='2x';
+ const b=c.createBuffer(1,c.sampleRate*2,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;a.rb=b;
+ const r=c.createBufferSource();r.buffer=b;r.loop=true;
+ const lento=F('lowpass',9,.7),tre=G(14);r.connect(lento).connect(tre);tre.connect(a.o1.detune);tre.connect(a.o2.detune);
+ a.o1.connect(a.g1).connect(a.sh);a.o2.connect(a.g2).connect(a.sh);
+ const rf=F('bandpass',900,.6);r.connect(rf).connect(a.pulso).connect(a.rg);a.o1.connect(a.pulso.gain);
+ a.sh.connect(a.corpo).connect(a.esc).connect(a.lp);a.rg.connect(a.lp);a.lp.connect(a.hp).connect(a.niv);
+ r.connect(a.tf).connect(a.tg).connect(a.sb);a.pg.connect(a.niv);
+ const cp=c.createDynamicsCompressor();cp.threshold.value=-14;cp.ratio.value=8;cp.attack.value=.004;cp.release.value=.12;
+ a.niv.connect(cp).connect(a.vol).connect(c.destination);a.sb.connect(a.vol);
+ a.w1.connect(a.wg).connect(a.sb);a.w2.connect(a.w2g).connect(a.sb);a.sc.type='sawtooth';const sf=F('lowpass',3200,.7);a.sc.connect(sf).connect(a.sg).connect(a.sb);tre.connect(a.sc.detune);
+ for(const o of[a.w1,a.w2,a.sc])o.start();a.o1.start();a.o2.start();r.start();return a}
+function timbre(){if(!A)return;const m=mot();A.o1.setPeriodicWave(onda(A.c,m,.55));A.o2.setPeriodicWave(onda(A.c,m,1.5))}
+// volume do aparelho em dB (só o Android informa). Compensa para o ronco ficar no nível escolhido
+let apDb=null;
+const ganho=()=>{const g=(cfg.vol/100)**2*.56;if(!cfg.fixo||apDb===null||cfg.ref===null)return g;return Math.min(.56,g*Math.pow(10,(cfg.ref-apDb)/20))};
+function toca(a,s,quando){const t=quando===undefined?a.c.currentTime:quando,m=mot(),x=cl(s.rpm/m.red,0,1),k=.035,S=(p,y)=>p.setTargetAtTime(y,t,k),b=cfg.brilho/100;
+ const f=Math.max(1,s.rpm/120);S(a.o1.frequency,f);S(a.o2.frequency,f);
+ S(a.g1.gain,.75-.35*s.thr);S(a.g2.gain,.15+.75*s.thr);
+ S(a.lp.frequency,350+m.t*(.25+b)*(.35+x)*(.45+.9*s.thr));
+ S(a.corpo.gain,cfg.grave*.16-3);S(a.rg.gain,m.h?0:.1+.3*s.thr*x);
+ const i=ind(),p=i.k?s.boost:0,w=(1700+5200*p)*(i.f||1);
+ S(a.tf.frequency,w);S(a.tg.gain,.55*p*p);S(a.w1.frequency,w);S(a.w2.frequency,w*1.07);S(a.wg.gain,.07*p*p);S(a.w2g.gain,i.k===2?.06*p*p:0);
+ S(a.sc.frequency,Math.max(60,s.rpm*.31));S(a.sb.gain,s.on?1.15:0);S(a.sg.gain,i.id==='sup'?(.015+.2*s.thr)*(.25+x)*.8:0);
+ const lope=m.brap&&s.thr<.06&&x<.2?(t*3.6%1<.45?1.5:.45):1;
+ S(a.niv.gain,s.on?lope*(.28+.3*x+.42*s.thr)*mod().g*(s.corte>0?.35:1):0);
+ S(a.vol.gain,ganho())}
+function estouro(a,t,forca){const s=a.c.createBufferSource(),f=a.c.createBiquadFilter(),n=a.c.createGain();s.buffer=a.rb;
+ f.type='bandpass';f.frequency.value=180+Math.random()*500;f.Q.value=.9;
+ n.gain.setValueAtTime(0,t);n.gain.linearRampToValueAtTime(forca,t+.003);n.gain.exponentialRampToValueAtTime(.001,t+.07+Math.random()*.06);
+ s.connect(f).connect(n).connect(a.pg);s.start(t,Math.random(),.2)}
+// ar que sobra quando o pedal fecha: espirro (válvula) ou flutter (ar voltando pelo compressor)
+function sopro(a,t,p){const c=a.c,k=ind().k,R=(t0,dur,f0,f1,q,g)=>{const s=c.createBufferSource(),f=c.createBiquadFilter(),n=c.createGain();s.buffer=a.rb;
+  f.type='bandpass';f.Q.value=q;f.frequency.setValueAtTime(f0,t0);f.frequency.exponentialRampToValueAtTime(f1,t0+dur);
+  n.gain.setValueAtTime(0,t0);n.gain.linearRampToValueAtTime(g,t0+.006);n.gain.exponentialRampToValueAtTime(.001,t0+dur);
+  s.connect(f).connect(n).connect(a.sb);s.start(t0,Math.random(),dur+.05)};
+ if(!cfg.flu)return R(t,.28+.3*p,4800,1700,.8,1.3*p);
+ for(let j=0;j<k;j++){let q=t+j*.028,d=.048/(j?1.15:1);const n=Math.round(5+7*p);
+  for(let i=0;i<n;i++){const e=1-i/n;R(q,d*.85,(1500+900*e)*(j?1.25:1),(700+300*e)*(j?1.25:1),2.2,2.6*p*(.25+.75*e)/Math.sqrt(k));q+=d;d*=1.07}}}
+
+// ---------- carro e câmbio virtual ----------
+// velocidade real: da central (com pedal) ou do GPS (pedal estimado pela aceleração)
+function carroReal(dt){const R=real;brk=0;let alvo=0;
+ if(src==='byd'){v+=(R.v-v)*Math.min(1,dt*8);alvo=R.p}
+ else if(R.ida<3500){const prev=Math.max(0,R.v+R.a*Math.min(R.ida/1000,1));v+=(prev-v)*Math.min(1,dt*4);
+  alvo=R.v<1?0:R.a<-1.5?0:cl(R.a/11+.1+.1*v/120,0,1)}
+ else v=Math.max(0,v-25*dt);
+ thr+=(alvo-thr)*Math.min(1,dt*(src==='byd'?14:5));if(v<.05)v=0}
+function passo(dt){const m=mot(),s=mod().s;
+ if(src!=='demo')carroReal(dt);else{thr+=(pedal-thr)*Math.min(1,dt*9);brk=freio;
+ const ac=brk?-38:thr*17*(1-(v/VMAX)**2)-(thr<.05?5:0);v=cl(v+ac*dt,0,VMAX)}
+ corte-=dt;const up=cl(.56+.39*thr+s,.4,.97),dn=up-.24;
+ if(corte<=0){if(g<TOP.length-1&&v/TOP[g]>up){g++;corte=.16}else if(g>0&&v/TOP[g-1]<dn){g--;corte=.1}}
+ let x=v/TOP[g];if(g===0)x=Math.max(x,thr*.45*(1-v/60));
+ const alvo=on?m.idle+(m.red-m.idle)*cl(x,0,1):0;rpm+=(alvo-rpm)*Math.min(1,dt*(corte>0?16:9))}
+const ROTA=[[0,0,0],[2,.5,0],[6,0,0],[8,1,0],[16,0,0],[18,.35,0],[21,0,1],[23,1,0],[27,0,1],[30,0,0]];
+
+// ---------- autonomia ----------
+// [nome, bateria em kWh, autonomia Inmetro em km]
+const EV={mgl:['Dolphin Mini GL',30.08,224],mgs:['Dolphin Mini GS',38.88,280],dgs:['Dolphin GS',44.9,291],dse:['Dolphin SE',45.12,272],dpl:['Dolphin Plus',60.48,330],ypr:['Yuan Pro',45.1,250],ypl:['Yuan Plus',60.48,294],sea:['Seal',82.5,372],out:['Outro elétrico',50,300],gas:['Gasolina ou álcool',50,550]};
+let au={on:false,mod:'dgs',cap:50,alc:300,tq:50,kml:11,pct:80,p0:80,km:0,aj:1,fm:1,res:15,meta:0,ar:false,trip:0,cr:0,md:'cheio',cs:false,ck:0,cl:0,his:[]},auAntes=null,auT=0,auG=0;
+try{const q=JSON.parse(localStorage.getItem('aut1'))||{},L={ck:[0,5000],cl:[0,400],trip:[0,99999],cr:[0,100],tq:[5,200],kml:[2,40],cap:[5,200],alc:[30,1500],pct:[0,100],p0:[0,100],km:[0,5000],aj:[.5,2],fm:[.5,3],res:[5,40],meta:[0,2000]};
+ if(Object.prototype.hasOwnProperty.call(EV,q.mod))au.mod=q.mod;for(const k in L)if(Number.isFinite(q[k]))au[k]=cl(q[k],...L[k]);au.on=q.on===true;au.ar=q.ar===true;au.cs=q.cs===true;if(q.md==='reserva')au.md='reserva';
+ if(Array.isArray(q.his))au.his=q.his.slice(-12).filter(h=>h&&/^\d{4}-\d\d-\d\d$/.test(h.d)&&['cheio','reserva'].includes(h.t)&&Number.isFinite(h.km)&&Number.isFinite(h.l)&&h.l>0&&h.km>0).map(h=>({d:h.d,t:h.t,km:cl(h.km,0,5000),l:cl(h.l,.1,400)}))}catch{}
+const auSalva=()=>{try{localStorage.setItem('aut1',JSON.stringify(au))}catch{}};
+const gas=()=>au.mod==='gas',nomeT=()=>gas()?'tanque':'bateria';
+const auCarro=()=>gas()?[au.tq,au.tq*au.kml]:au.mod==='out'?[au.cap,au.alc]:EV[au.mod].slice(1);
+// quanto a velocidade pesa no consumo: perto de 1 a 60 km/h e subindo com o quadrado dela
+const peso=x=>gas()?.88+.12*(x/70)**2:.75+.25*(x/60)**2;
+const AR=.7; // kW médios do ar-condicionado
+function auResta(){const[c,a]=auCarro();return au.pct/100*c/(c/a*au.aj*au.fm*(gas()&&au.ar?1.1:1)+(au.ar&&!gas()?AR/30:0))}
+function auConta(dt){if(src==='demo'||!au.on||(src==='gps'&&real.ida>3500))return;const[c,a]=auCarro(),d=v*dt/3600,p=peso(v);
+ const g=d*c/a*au.aj*p*(gas()&&au.ar?1.1:1)+(au.ar&&!gas()?AR*dt/3600:0);au.pct=Math.max(0,au.pct-g/c*100);au.km+=d;au.trip+=d;au.ck+=d;
+ au.fm+=(p-au.fm)*Math.min(1,d/8)}
+// o motorista informa a bateria real: compara com a conta e corrige o consumo deste carro
+const medida=x=>x.toFixed(1).replace('.',',')+(gas()?' km/l':' kWh a cada 100 km');
+function auAcerta(n){const prev=au.p0-au.pct,foi=au.p0-n;let m=(gas()?'Tanque salvo em ':'Bateria salva em ')+n+'%.';
+ if(au.km>=8&&foi>=4&&prev>=2){au.cr=gas()?au.km/(foi/100*au.tq):foi/100*auCarro()[0]/au.km*100;m+=' Você fez '+medida(au.cr)+' em '+Math.round(au.km)+' km.';au.aj=cl(au.aj*(1+.6*(cl(foi/prev,.6,1.7)-1)),.5,2);m+=' A conta foi ajustada ao seu jeito de dirigir.'}
+ au.pct=au.p0=n;au.km=0;auSalva();return m}
+// Tanque cheio: km desde a última vez que encheu ÷ litros que couberam agora.
+// Reserva: km entre duas luzes da reserva ÷ litros colocados nesse intervalo.
+function abastece(tipo,lit,kmCarro){const guarda=JSON.stringify(au),v1=x=>x.toFixed(1).replace('.',','),km=kmCarro>0?kmCarro:au.ck;let fecha=false,m='';
+ if(tipo!=='reserva'&&lit>au.tq*1.15)return{ok:false,m:'São mais litros do que cabem no tanque de '+v1(au.tq)+' L. Confira os números.'};
+ if(tipo==='parcial'){if(!(lit>0))return{ok:false,m:'Digite quantos litros você colocou.'};
+  if(kmCarro>0)au.ck=kmCarro;au.cl+=lit;au.pct=au.p0=Math.min(100,au.pct+lit/au.tq*100);au.km=0;auAntes=guarda;
+  return{ok:true,m:'Anotei '+v1(lit)+' L. '+(au.cs?(au.md==='cheio'?'A média sai quando você encher o tanque.':'A média sai quando a reserva acender de novo.'):(au.md==='cheio'?'Para começar a média, encha o tanque uma vez.':'Para começar a média, espere a reserva acender.'))}}
+ if(tipo==='cheio'){if(au.cs&&!(lit>0))return{ok:false,m:'Digite quantos litros couberam no tanque.'};fecha=au.cs}else fecha=au.cs&&au.cl>0;
+ const L=au.cl+(tipo==='cheio'?lit||0:0);
+ if(fecha){const x=km/L;if(km<10||!(x>=2&&x<=40))return{ok:false,m:'Deu '+(km>0?v1(x)+' km/l com '+v1(km)+' km e '+v1(L)+' L':'0 km')+', e isso parece errado. Confira os litros e digite os km do parcial do carro.'};
+  au.his=[...au.his,{d:dia(Date.now()),t:tipo,km,l:L}].slice(-12);au.kml=Math.round(x*100)/100;au.aj=au.fm=1;au.cr=0;m='Sua média foi '+v1(x)+' km/l: '+v1(km)+' km com '+v1(L)+' L. ';}
+ else m=tipo==='cheio'?'Tanque cheio anotado. ':'Reserva anotada. ';
+ au.cs=true;au.ck=au.cl=au.km=au.trip=0;au.pct=au.p0=tipo==='cheio'?100:au.res;auAntes=guarda;
+ return{ok:true,m:m+'Zerei os km aqui. Zere também o parcial do carro.'}}
+function auPinta(){const q=$('aut');q.hidden=!au.on;if(!au.on)return;const k=auResta(),b=au.pct<=au.res,util=Math.max(0,k*(1-au.res/Math.max(au.pct,.1)));
+ $('akm').textContent=Math.round(k)+' km';const N=nomeT();$('atr').textContent=(au.trip<100?au.trip.toFixed(1).replace('.',','):Math.round(au.trip))+' km';if(gas())$('mest').textContent=au.cs?'Contando: '+num(au.ck,1)+' km pelo GPS'+(au.cl?', '+num(au.cl,1)+' L colocados':'')+'.':'Ainda não começou.';
+ $('apc').textContent=N[0].toUpperCase()+N.slice(1)+' em '+Math.round(au.pct)+'%'+(au.cr?' · último consumo: '+medida(au.cr):'');$('abar').style.width=au.pct+'%';$('ares').style.left=au.res+'%';q.className=b?'baixa':'';
+ let t=b?gas()?'Você entrou na reserva. Procure um posto.':'Você entrou na reserva. Procure um carregador.':'Cerca de '+Math.round(util)+' km até a reserva de '+au.res+'%.';
+ if(au.meta>0){const f=au.pct*(1-au.meta/Math.max(k,.1));t+=f<=0?' Não dá para rodar os '+Math.round(au.meta)+' km: faltam cerca de '+Math.ceil(au.meta-k)+' km.':' Depois dos '+Math.round(au.meta)+' km, sobra cerca de '+Math.round(f)+'%'+(f<au.res?', abaixo da reserva.':'.')}
+ $('atx').textContent=t+' Estimativa: confira no painel do carro.'}
+function auLoop(dt){const d0=v*dt/3600;auConta(dt);if(src!=='demo'&&au.meta>0&&au.on&&real.ida<3500)au.meta=Math.max(0,au.meta-d0);
+ auT+=dt;auG+=dt;if(auT>.5){auT=0;auPinta()}if(auG>10){auG=0;if(au.on)auSalva()}}
+
+// ---------- relatório de tempo ----------
+// por dia: r = s rodando, p = s parado, f = s sem registro, km, n = paradas, mx = maior parada em s, top = km/h máximo
+const CONTA_TESTE=false;
+let rel={},relU=0,relV=0,andando=false,paro=0,relT=0,relG=0;
+const dia=t=>{const d=new Date(t),z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())};
+const vazio=()=>({r:0,p:0,f:0,km:0,n:0,mx:0,top:0});
+try{const q=JSON.parse(localStorage.getItem('rel1'))||{},L={r:86400,p:86400,f:86400,km:5000,n:2000,mx:86400,top:300};
+ for(const k of Object.keys(q.d||{}).filter(k=>/^\d{4}-\d\d-\d\d$/.test(k)).sort().slice(-31)){const o=vazio();for(const c in L)if(Number.isFinite(q.d[k]&&q.d[k][c]))o[c]=cl(q.d[k][c],0,L[c]);rel[k]=o}
+ if(Number.isFinite(q.u)&&q.u<=Date.now())relU=q.u}catch{}
+const relSalva=()=>{const k=Object.keys(rel).sort();while(k.length>31)delete rel[k.shift()];try{localStorage.setItem('rel1',JSON.stringify({d:rel,u:relU}))}catch{}};
+function relConta(agora,vel,vale,teto=vel){const u=relU,dt=(agora-u)/1000;relU=agora;if(!u||dt<=0)return;const k=dia(agora);
+ if(dt>5){if(dt<21600&&dia(u)===k){(rel[k]=rel[k]||vazio()).f+=dt}paro=0;return}
+ const o=rel[k]=rel[k]||vazio();if(!vale){o.f+=dt;paro=0;return}
+ // dois limites, para o GPS tremendo no semáforo não contar como movimento
+ if(andando?vel<2:vel>4){andando=!andando;paro=0}
+ if(andando){o.top=Math.max(o.top,Math.min(vel,teto));o.r+=dt;o.km+=vel*dt/3600}else{const a=paro;paro+=dt;o.p+=dt;if(a<60&&paro>=60)o.n++;if(paro>o.mx)o.mx=paro}}
+const tempo=x=>{x=Math.round(x);if(x<60)return x+' s';const m=Math.floor(x/60);return m<60?m+' min':Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')},num=(x,c)=>x.toFixed(c).replace('.',',');
+const nomeDia=k=>{const[a,m,d]=k.split('-').map(Number),h=dia(Date.now()),o=dia(new Date().setDate(new Date().getDate()-1));return k===h?'Hoje':k===o?'Ontem':['dom','seg','ter','qua','qui','sex','sáb'][new Date(a,m-1,d).getDay()]+', '+d+'/'+m};
+let relDia='';
+const relDias=()=>{const h=dia(Date.now());return[...new Set([...Object.keys(rel),h])].sort()};
+function relPinta(){const h=dia(Date.now()),D=relDias(),k=D.includes(relDia)?relDia:h,o=rel[k]||vazio(),i=D.indexOf(k),t=o.r+o.p,j=rel[h]||vazio();
+ $('rl').hidden=src==='demo'&&!CONTA_TESTE;$('rl').textContent='Hoje: '+tempo(j.r)+' rodando, '+tempo(j.p)+' parado';
+ $('rdia').textContent=nomeDia(k);$('rant').disabled=i<=0;$('rpro').disabled=i>=D.length-1;
+ $('rr').textContent=tempo(o.r);$('rp2').textContent=tempo(o.p);const B=$('rbar').children;B[0].style.width=(t?o.r/t*100:0)+'%';B[1].style.width=(t?o.p/t*100:0)+'%';
+ $('rkm').textContent=num(o.km,1)+' km';$('rmed').textContent=o.r>30?Math.round(o.km/o.r*3600)+' km/h':'–';$('rtop').textContent=o.top>0?Math.round(o.top)+' km/h':'–';$('rger').textContent=t>30?Math.round(o.km/t*3600)+' km/h':'–';$('rf').textContent=o.f>=60?'Sem registro: '+tempo(o.f):'';$('rn').textContent=Math.round(o.n);$('rmx').textContent=o.mx>=60?tempo(o.mx):'–';
+ const S=D.slice(-7),M=Math.max(60,...S.map(x=>rel[x]?rel[x].r+rel[x].p:0));
+ // só números e datas já validadas entram neste HTML
+ $('rdias').innerHTML=S.length<2?'':S.map(x=>{const q=rel[x]||vazio();return`<div class="l"><span>${nomeDia(x).replace(/, .*/,'')}</span><div class="fx"><i style="width:${(q.r/M*100).toFixed(1)}%"></i><i style="width:${(q.p/M*100).toFixed(1)}%"></i></div><em>${num(q.km,1)} km</em></div>`}).join('')}
+function relTexto(){const D=relDias(),k=D.includes(relDia)?relDia:dia(Date.now()),o=rel[k]||vazio(),t=o.r+o.p,pc=x=>t?' ('+Math.round(x/t*100)+'%)':'';
+ return['Relatório do carro, '+k.split('-').reverse().join('/'),'Rodando: '+tempo(o.r)+pc(o.r),'Parado: '+tempo(o.p)+pc(o.p),'Sem registro: '+tempo(o.f),'Distância: '+num(o.km,1)+' km','Média rodando: '+(o.r>30?Math.round(o.km/o.r*3600)+' km/h':'sem dados'),'Média com as paradas: '+(t>30?Math.round(o.km/t*3600)+' km/h':'sem dados'),'Velocidade máxima: '+(o.top>0?Math.round(o.top)+' km/h':'sem dados'),'Paradas de 1 min ou mais: '+Math.round(o.n),'Maior parada: '+(o.mx>=60?tempo(o.mx):'nenhuma')].join('\n')}
+function relLoop(){const t=Date.now();if(src==='demo'&&!CONTA_TESTE){relU=0;return}
+ if(t-relG<200)return;relG=t;relConta(t,v,src!=='gps'||real.ida<3500,src==='demo'?v:real.v);if(t-relT>1000){relPinta();if(Math.floor(t/10000)!==Math.floor(relT/10000))relSalva();relT=t}}
+
+// ---------- painel ----------
+const ang=x=>-130+260*x,pt=(x,r)=>{const a=(ang(x)-90)*Math.PI/180;return[200+r*Math.cos(a),200+r*Math.sin(a)].map(n=>n.toFixed(1))};
+function cores(){CO.find(x=>x.id===cfg.co).c.forEach((c,i)=>document.documentElement.style.setProperty('--'+VA[i],c))}
+const SEG=24;
+function plano(){const m=mot(),mx=Math.ceil(m.red/1000)+1,d=cfg.pa==='dig';let h='';
+ if(d){h='<rect x="6" y="20" width="388" height="332" rx="26" fill="#17100f"/><rect x="16" y="30" width="368" height="312" rx="18" fill="var(--face)"/>';
+  for(let i=0;i<SEG;i++){const a=30+Math.pow(i/SEG,1.6)*50;h+=`<rect class="sg" x="${32+i*14.1}" y="${140-a}" width="10" height="${a}" fill="${(i+1)/SEG*mx*1000>m.red?'var(--red)':'var(--mark)'}" opacity=".15"/>`}
+  h+='<text x="36" y="166" font-size="15" style="text-anchor:start">giro</text><text id="rp" x="364" y="166" font-size="20" style="text-anchor:end">0</text>'}
+ else h='<rect x="30" y="336" width="340" height="10" rx="5" fill="var(--mark)" opacity=".2" style="fill:#fff"/><rect id="bar" x="30" y="336" width="0" height="10" rx="5" fill="var(--red)"/>';
+ const cor=d?'':'style="fill:#fff"';
+ h+=`<text id="kmh" x="${d?150:200}" y="${d?290:220}" font-size="${d?130:200}" ${cor}>0</text><text x="${d?150:150}" y="${d?322:290}" font-size="${d?18:26}" ${cor}>km/h</text><text id="mar" x="${d?322:250}" y="${d?282:296}" font-size="${d?76:44}" style="fill:var(--red)">N</text>${d?'<text x="322" y="322" font-size="18">marcha</text>':''}`;
+ $('tac').innerHTML=h}
+// painel de corrida: pista à noite, arco de giro, ponteiro solto e marcha no centro
+const CX=200,CY=196,a2=x=>(-110+220*x-90)*Math.PI/180,p2=(x,q)=>`${(CX+q*Math.cos(a2(x))).toFixed(1)} ${(CY+q*Math.sin(a2(x))).toFixed(1)}`;
+let faixa=0;
+function corrida(){const m=mot(),mx=Math.ceil(m.red/1000)+1,r0=m.red/1000/mx;
+ let h='<defs><linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--face)"/><stop offset="1" stop-color="var(--sel)"/></linearGradient><clipPath id="jan"><rect x="4" y="4" width="392" height="364" rx="24"/></clipPath></defs><g clip-path="url(#jan)"><rect width="400" height="270" fill="url(#ceu)"/>';
+ const P=[[0,44,62],[40,30,96],[68,36,48],[102,26,78],[126,30,36],[244,30,40],[272,28,84],[298,38,54],[334,26,102],[358,44,66]];
+ P.forEach(([x,w,a],k)=>{h+=`<rect x="${x}" y="${262-a}" width="${w}" height="${a}" fill="#08080f"/>`;
+  for(let j=0;j<a/16-1;j++)for(let i=0;i<w/10-1;i++)if((i*7+j*5+k*3)%4===0)h+=`<rect x="${x+5+i*10}" y="${270-a+j*15}" width="4" height="6" fill="#ffd98a" opacity=".75"/>`});
+ h+='<rect y="260" width="400" height="112" fill="#0d0d14"/><path d="M186 260H214L372 372H28Z" fill="#22232c"/><path d="M186 260L28 372M214 260L372 372" stroke="var(--red)" stroke-width="3"/><g id="fx"></g>';
+ h+='<circle cx="200" cy="196" r="178" fill="#05050a" opacity=".5"/></g>';
+ const N=44;for(let i=0;i<N;i++){const x=i/(N-1),e=166,d=e-(16+16*x),q=x>=r0;h+=`<path class="sg" d="M${p2(x-.007,d)}L${p2(x-.007,e)}L${p2(x+.007,e)}L${p2(x+.007,d)}Z" fill="${q?'var(--red)':'#fff'}" opacity=".2"/>`}
+ for(let i=0;i<=mx;i++){const[a,b]=p2(i/mx,118).split(' ');h+=`<text x="${a}" y="${+b+8}" font-size="22" style="fill:#fff">${i}</text>`}
+ h+=`<g id="pont"><path d="M195 ${CY-92}L198 ${CY-172}H202L205 ${CY-92}Z" fill="var(--red)" stroke="#05050a" stroke-width="2"/></g>
+ <circle id="troca" cx="200" cy="196" r="66" fill="#05050a" stroke="var(--red)" stroke-width="5"/><text id="mar" x="200" y="${CY+31}" font-size="90" style="fill:#fff">N</text>
+ <rect x="120" y="284" width="160" height="78" rx="12" fill="#05050a" opacity=".88"/><text id="kmh" x="200" y="338" font-size="56" style="fill:#fff">0</text><text x="200" y="356" font-size="15" style="fill:#fff">km/h</text>`;
+ $('tac').innerHTML=h}
+function pista(fr){const m=mot(),mx=Math.ceil(m.red/1000)+1,S=document.querySelectorAll('.sg'),n=Math.round(fr*S.length);S.forEach((e,i)=>e.setAttribute('opacity',i<n?1:.2));
+ $('pont').setAttribute('transform',`rotate(${(-110+220*fr).toFixed(1)} 200 196)`);
+ $('troca').setAttribute('fill',on&&rpm>m.red*.9?'var(--sel)':'#05050a');
+ let h='';for(let i=0;i<5;i++){const z=((i+faixa)%5)/5,y=q=>260+112*q*q,w=q=>1+9*q*q,b=Math.min(1,z+.1);h+=`<path d="M${200-w(z)} ${y(z)}H${200+w(z)}L${200+w(b)} ${y(b)}H${200-w(b)}Z" fill="#fff" opacity=".8"/>`}$('fx').innerHTML=h}
+function mostrador(){if(cfg.pa==='cor')return corrida();if(cfg.pa!=='pon')return plano();const m=mot(),mx=Math.ceil(m.red/1000)+1;let h='<circle cx="200" cy="207" r="186" fill="#000" opacity=".28"/><circle cx="200" cy="200" r="186" fill="#17100f"/><circle cx="200" cy="200" r="174" fill="var(--face)"/>';
+ const r0=m.red/1000/mx;h+=`<path d="M${pt(r0,157)} A157 157 0 0 1 ${pt(1,157)}" fill="none" stroke="var(--red)" stroke-width="18"/>`;
+ for(let i=0;i<=mx*2;i++){const x=i/mx/2,M=i%2===0;h+=`<path d="M${pt(x,166)} L${pt(x,M?144:154)}" stroke="var(--mark)" stroke-width="${M?5:2}"/>`;
+  if(M){const[a,b]=pt(x,122);h+=`<text x="${a}" y="${+b+10}" font-size="30">${i/2}</text>`}}
+ h+=`<text x="200" y="138" font-size="15">rpm × 1000</text><text id="kmh" x="200" y="304" font-size="54">0</text><text x="200" y="326" font-size="16">km/h</text>
+ <g id="pont"><path d="M194 226 L197.500 62 H202.500 L206 226Z" fill="var(--red)"/></g><circle cx="200" cy="200" r="28" fill="#17100f"/><text id="mar" x="200" y="211" font-size="32" style="fill:#fff">N</text>`;
+ $('tac').innerHTML=h}
+function pinta(){const mx=Math.ceil(mot().red/1000)+1;const fr=cl(rpm/1000/mx,0,1);
+ if(cfg.pa==='cor')pista(fr);else if(cfg.pa==='pon')$('pont').setAttribute('transform',`rotate(${ang(fr).toFixed(1)} 200 200)`);
+ else if(cfg.pa==='min')$('bar').setAttribute('width',(340*fr).toFixed(1));
+ else{document.querySelectorAll('.sg').forEach((e,i)=>e.setAttribute('opacity',i<Math.round(fr*SEG)?1:.15));$('rp').textContent=Math.round(rpm/50)*50}
+ $('kmh').textContent=Math.round(v);$('mar').textContent=!on?'–':v<1&&thr<.03?'N':g+1;
+ $('acel').firstElementChild.style.height=thr*100+'%';$('freio').firstElementChild.style.height=brk*100+'%'}
+function quadro(t){const bruto=(t-ant)/1000||0,dt=Math.min(.05,bruto);if(ant)auLoop(Math.min(bruto,3));relLoop();ant=t;faixa=(faixa+v*dt*.045)%5;
+ if(auto>=0){auto+=dt;const r=ROTA.filter(p=>p[0]<=auto).slice(-1)[0];[,pedal,freio]=r;if(auto>30)paraAuto()}
+ const era=thr;passo(dt);
+ const I=ind(),quer=I.k&&on?thr*cl(rpm/mot().red*1.7-.15,0,1):0;boost+=(quer-boost)*Math.min(1,dt*(quer>boost?I.sobe:5));pico=Math.max(boost,pico-dt*1.5);
+ if(A&&on&&I.k&&pico>.22&&((era>.3&&thr<=.3&&pedal<.1)||corte===.16)){sopro(A,A.c.currentTime,cl(corte===.16?pico*.6:pico,0,1));pico=0;boost*=.35}
+ if(A&&on){toca(A,{rpm,thr,on,corte,boost});
+  if(cfg.pop&&!mot().h&&pedal===0&&era>.4&&thr<=.4&&rpm>mot().red*.45)for(let i=0,q=0,n=3+Math.random()*5|0;i<n;i++)estouro(A,A.c.currentTime+(q+=.04+Math.random()*.13),.5+Math.random()*.8)}
+ pinta()}
+
+// ---------- controles ----------
+async function liga(q){if(q){try{if(!A){A=monta(new(window.AudioContext||window.webkitAudioContext)());timbre()}await A.c.resume()}catch{$('liga').textContent='Este navegador bloqueou o som';return}}
+ on=q;Nativo.ligado(q);if(!q){pedal=freio=0;if(A)toca(A,{rpm,thr:0,on:false,corte:0,boost:0})}
+ $('liga').setAttribute('aria-pressed',q);$('liga').textContent=q?'Desligar o motor':'Ligar o motor'}
+function paraAuto(){auto=-1;pedal=freio=0;$('auto').setAttribute('aria-pressed',false);$('auto').textContent='Fazer um trajeto de teste (30 s)'}
+$('liga').onclick=()=>{if(on)paraAuto();liga(!on)};
+$('auto').onclick=async()=>{if(auto>=0)return paraAuto();await liga(true);if(!on)return;v=0;g=0;auto=0;$('auto').setAttribute('aria-pressed',true);$('auto').textContent='Parar o trajeto'};
+function segura(id,fn){const b=$(id);const mv=e=>{const r=b.getBoundingClientRect();fn(cl(1.1-(e.clientY-r.top)/r.height*.8,.3,1))};
+ b.onpointerdown=e=>{if(auto>=0)paraAuto();if(!on)liga(true);b.setPointerCapture(e.pointerId);mv(e)};
+ b.onpointermove=e=>{if(b.hasPointerCapture(e.pointerId))mv(e)};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>fn(0);b.oncontextmenu=e=>e.preventDefault();
+ b.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(auto>=0)paraAuto();if(!on&&!e.repeat)liga(true);fn(1)}};b.onkeyup=b.onblur=()=>fn(0)}
+segura('acel',x=>{if(auto<0)pedal=x});segura('freio',x=>{if(auto<0)freio=x?1:0});
+function lista(id,arr,k,dep){const d=()=>{$(id).innerHTML=arr.map(x=>`<button id="b-${x.id}" aria-pressed="${cfg[k]===x.id}">${x.n}${x.d?`<small>${x.d}</small>`:''}</button>`).join('');
+ arr.forEach(x=>$('b-'+x.id).onclick=()=>{cfg[k]=x.id;salva();arr.forEach(y=>$('b-'+y.id).setAttribute('aria-pressed',y===x));dep()})};d()}
+lista('motores',M,'m',()=>{mostrador();timbre()});const trava=()=>{$('flu').disabled=!ind().k;$('flu').parentElement.style.opacity=ind().k?1:.55};lista('sopros',IN,'i',trava);lista('paineis',PA,'pa',()=>mostrador());
+$('cores').innerHTML=CO.map(x=>`<button id="c-${x.id}" aria-label="${x.n}" aria-pressed="${x.id===cfg.co}" style="background:linear-gradient(135deg,${x.c[0]} 50%,${x.c[3]} 50%)"></button>`).join('');
+CO.forEach(x=>$('c-'+x.id).onclick=()=>{cfg.co=x.id;salva();cores();CO.forEach(y=>$('c-'+y.id).setAttribute('aria-pressed',y===x))});cores();
+// texto do usuário entra só por textContent, nunca como HTML
+const titulo=()=>{document.querySelector('h1').textContent=cfg.nome.trim()||'Ronco EV'};
+$('nome').value=cfg.nome;$('nome').oninput=e=>{cfg.nome=e.target.value.slice(0,18);salva();titulo()};titulo();
+lista('modos',MD,'r',()=>{});
+for(const k of['grave','brilho']){$(k).value=cfg[k];$(k).oninput=e=>{cfg[k]=+e.target.value;salva()}}
+const poeVol=n=>{cfg.vol=cl(Math.round(n),0,100);if(apDb!==null)cfg.ref=apDb;$('vol').value=cfg.vol;$('vtx').textContent=cfg.vol+'%';salva()};
+$('vol').value=cfg.vol;$('vtx').textContent=cfg.vol+'%';$('vol').oninput=e=>poeVol(+e.target.value);$('vme').onclick=()=>poeVol(cfg.vol-10);$('vma').onclick=()=>poeVol(cfg.vol+10);
+$('flu').checked=cfg.flu;$('flu').onchange=e=>{cfg.flu=e.target.checked;salva()};trava();
+const anda2=x=>{const D=relDias(),i=D.indexOf(D.includes(relDia)?relDia:dia(Date.now()));relDia=D[cl(i+x,0,D.length-1)];relPinta()};$('rant').onclick=()=>anda2(-1);$('rpro').onclick=()=>anda2(1);
+$('rcop').onclick=async()=>{const x=relTexto();let ok=false;try{await navigator.clipboard.writeText(x);ok=true}catch{const a=document.createElement('textarea');a.value=x;document.body.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch{}a.remove()}$('rmsg').textContent=ok?'Copiado. Cole no WhatsApp ou nas notas.':'Não consegui copiar neste aparelho.'};
+let cert=0;$('rdel').onclick=()=>{const t=Date.now();if(t-cert>4000){cert=t;$('rdel').textContent='Toque de novo';setTimeout(()=>$('rdel').textContent='Apagar tudo',4000);return}
+ cert=0;rel={};relDia='';paro=0;relSalva();relPinta();$('rdel').textContent='Apagar tudo';$('rmsg').textContent='Histórico apagado.'};relPinta();
+$('amod').innerHTML=Object.keys(EV).map(k=>`<option value="${k}">${EV[k][0]}</option>`).join('');
+const resTx=()=>au.res+'%'+(gas()?' (cerca de '+num(au.res*au.tq/100,1)+' L)':'');
+const ME=[{id:'cheio',n:'Tanque cheio'},{id:'reserva',n:'Pela reserva'}];
+const medTela=()=>{const R=au.md==='reserva';$('amed').hidden=!gas();$('mres').hidden=!R;$('mche').hidden=R;$('mpar').textContent=R?'Abasteci':'Abasteci sem encher';$('mpar').className=R?'bt':'b2';
+ $('mexp').textContent=R?'Toque em “Acendeu a reserva” quando a luz acender e zere o parcial do carro. Anote os litros ao abastecer. Quando a luz acender de novo, sai a média.':'Encha o tanque, toque em “Enchi o tanque” e zere o parcial do carro. Na próxima vez que encher, digite os litros que couberam e sai a média.';
+ const H=au.his.slice(-5).reverse(),T=au.his.reduce((a,h)=>[a[0]+h.km,a[1]+h.l],[0,0]);$('mhis').textContent='';
+ const linha=(a,b)=>{const d=document.createElement('div'),x=document.createElement('span'),y=document.createElement('b');x.textContent=a;y.textContent=b;d.append(x,y);$('mhis').append(d)};
+ if(au.his.length>1)linha('Média geral de '+au.his.length+' abastecimentos',num(T[0]/T[1],1)+' km/l');
+ H.forEach(h=>linha(h.d.split('-').reverse().slice(0,2).join('/')+' · '+(h.t==='cheio'?'cheio':'reserva')+' · '+num(h.l,1)+' L',num(h.km/h.l,1)+' km/l'));
+ $('mdes').hidden=!auAntes;ME.forEach(x=>{const b=$('b-'+x.id);if(b)b.setAttribute('aria-pressed',x.id===au.md)})};
+const nInp=id=>{const n=parseFloat(String($(id).value).replace(',','.'));return Number.isFinite(n)&&n>0?n:0};
+const reg=t=>{const q=abastece(t,nInp('mlit'),nInp('mkm'));$('mmsg').textContent=q.m;if(q.ok){$('mlit').value=$('mkm').value='';auSalva();auTela()}};
+const auTela=()=>{$('acfg').hidden=!au.on;$('aon').checked=au.on;$('amod').value=au.mod;$('aout').hidden=au.mod!=='out';$('agas').hidden=!gas();medTela();$('atq').value=au.tq;$('akml').value=au.kml;$('anm').textContent=gas()?'Tanque':'Bateria';$('asal').textContent='Salvar '+nomeT();$('acap').value=au.cap;$('aalc').value=au.alc;$('apct').value=Math.round(au.pct);$('apv').textContent=Math.round(au.pct)+'%';
+ $('arv').value=au.res;$('arvv').textContent=resTx();$('aar').checked=au.ar;$('ameta').value=au.meta?Math.round(au.meta):'';auPinta()};auTela();
+const muda=(id,ev,fn)=>$(id).addEventListener(ev,e=>{fn(e.target);auSalva();auPinta()});
+muda('aon','change',e=>{au.on=e.checked;auTela()});
+muda('amod','change',e=>{if(!Object.prototype.hasOwnProperty.call(EV,e.value))return;au.mod=e.value;au.cr=0;au.aj=au.fm=1;au.km=0;au.p0=au.pct;auTela()});
+for(const[i,k,a,b]of[['atq','tq',5,200],['akml','kml',2,40],['acap','cap',5,200],['aalc','alc',30,1500],['ameta','meta',0,2000]])muda(i,'input',e=>{const n=parseFloat(e.value);if(Number.isFinite(n))au[k]=cl(n,a,b);else if(k==='meta')au.meta=0});
+muda('arv','input',e=>{au.res=+e.value;$('arvv').textContent=resTx()});muda('aar','change',e=>{au.ar=e.checked});
+$('apct').oninput=e=>{$('apv').textContent=e.target.value+'%';$('amsg').textContent='Toque em “Salvar '+nomeT()+'” para usar este valor.'};
+$('metodos').innerHTML=ME.map(x=>`<button id="b-${x.id}" aria-pressed="false">${x.n}</button>`).join('');
+ME.forEach(x=>$('b-'+x.id).onclick=()=>{if(au.md===x.id)return;auAntes=JSON.stringify(au);au.md=x.id;au.cs=false;au.ck=au.cl=0;$('mmsg').textContent='Método trocado. A contagem recomeça.';auSalva();auTela()});
+$('mres').onclick=()=>reg('reserva');$('mche').onclick=()=>reg('cheio');$('mpar').onclick=()=>reg('parcial');
+$('mdes').onclick=()=>{if(!auAntes)return;au=JSON.parse(auAntes);auAntes=null;$('mmsg').textContent='Último registro desfeito.';auSalva();auTela()};medTela();
+$('azer').onclick=()=>{au.trip=0;auSalva();auPinta()};
+$('asal').onclick=()=>{$('amsg').textContent=auAcerta(cl(+$('apct').value,1,100));auPinta()};
+$('pop').checked=cfg.pop;$('pop').onchange=e=>{cfg.pop=e.target.checked;salva()};
+// chamado pelo Android 30 vezes por segundo, só com números
+let cls='',txt='';
+const tique=(f,vel,ped,n,ida,perm)=>{const R=real;
+ if(f!==src){src=f;paraAuto();thr=0;if(f==='demo')v=0}
+ if(f==='gps'&&n!==R.n){const t=performance.now(),d=(t-R.t)/1000;if(R.n&&d>.15&&d<4)R.a=R.a*.3+cl((vel-R.v)/d,-40,30)*.7;else R.a=0;R.n=n;R.t=t}
+ R.v=cl(+vel||0,0,300);R.p=cl(+ped||0,0,1);R.ida=+ida;R.perm=perm;
+ const c=(f!=='demo'?'real ':'')+(f!=='demo'&&v>5?'anda':''),e=f==='demo'?'Modo teste: use os pedais da tela':f==='byd'?'Lendo velocidade e pedal do carro':!perm?'Sem permissão de localização. Libere a localização para este site nos ajustes do celular ou escolha “Teste”.':R.ida<3500?'Velocidade pelo GPS':'Procurando sinal de GPS';
+ if(c!==cls)document.body.className=cls=c;if(e!==txt)$('est').textContent=txt=e;
+ quadro(performance.now())};
+const desliga=()=>{if(on){paraAuto();liga(false)}};
+const diz=(k,x)=>{Nativo[k](x)};
+lista('fontes',FO,'fo',()=>diz('fonte',cfg.fo));
+let visto=false;try{visto=localStorage.getItem('aviso1')==='1'}catch{}
+const abre=()=>diz('fonte',cfg.fo);
+if(visto)abre();else{$('aviso').hidden=false;$('ok').onclick=()=>{try{localStorage.setItem('aviso1','1')}catch{}$('aviso').hidden=true;abre()}}
+mostrador();
+document.addEventListener('visibilitychange',()=>{if(document.hidden)desliga();else if(fonteAt==='gps')gps(true)});
+(function laco(){tique(fonteAt,gk,0,gn,gn?performance.now()-gt:999999,!negado);requestAnimationFrame(laco)})();
+}</script></body></html>
