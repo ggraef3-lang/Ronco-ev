@@ -15,6 +15,7 @@ button,input{font:inherit}button{min-height:48px;border-radius:8px;border:2px so
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
+#cvw{position:relative;border-radius:10px;overflow:hidden;background:#000;touch-action:none}#cvd,#cov{display:block;width:100%}#cov{position:absolute;left:0;top:0;height:100%;touch-action:none}
 #ugps{width:100%;margin-bottom:12px;background:#fff;color:#17100f;border-color:#fff;font-weight:700}#vr{display:grid;grid-template-columns:64px 1fr 64px;align-items:center;text-align:center;margin-top:12px}#vr button{background:transparent;color:var(--ink);font-size:28px;font-weight:700;line-height:1;height:56px}#vr b{font-size:22px}
 #rl{margin:12px 0 0;font-size:16px}#rl b{font-weight:700}
 #rel,#cgp{margin-bottom:30px}#rel .cab2{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}#rel .cab2 button{width:48px;background:transparent;color:inherit;border-color:var(--line);font-size:22px;line-height:1}#rel .cab2 button:disabled{opacity:.35}
@@ -71,7 +72,13 @@ h1{font-size:24px;line-height:1.1;margin:0}#est{margin:2px 0 12px}
 .aj label.c{display:flex;align-items:center;min-height:44px}.c input{width:24px;height:24px;accent-color:var(--red)}
 .aj p{max-width:65ch;margin:22px 0 0}
 </style>
-<section class="aj"><div class="in"><div id="cgp"><h2>Programar o conta-giros</h2><div class="op dois" id="cambios" style="margin-bottom:14px"></div><div id="cjeito" hidden>
+<section class="aj"><div class="in"><div id="cgp"><h2>Programar o conta-giros</h2><div class="op dois" id="cambios" style="margin-bottom:14px"></div><div id="ccx" hidden>
+<button id="cab" class="bt">Abrir a câmera</button><p id="cst" role="status" style="margin:10px 0;font-weight:700"></p>
+<div id="cvw" hidden><video id="cvd" playsinline muted autoplay></video><canvas id="cov"></canvas></div>
+<div id="cct" hidden><p style="margin:10px 0">Arraste as três marcas: <strong>C</strong> no eixo do ponteiro, <strong>1</strong> no número 1 e <strong id="cnl">6</strong> no outro número. Os tracinhos têm que cair em cima dos números do painel.</p>
+<label for="cnm">Número da terceira marca<select id="cnm"></select></label><button id="ctr" class="b2">Travar as marcas</button></div>
+<p style="margin:14px 0 18px;font-size:15px">Prenda o celular firme, com a câmera de trás vendo o conta-giros inteiro e sem tampar o velocímetro. Depois dê umas aceleradas com o carro parado, para ele achar o ponteiro. A imagem não é gravada nem enviada.</p></div>
+<div id="cjeito" hidden>
 <p id="fxt" style="margin:0 0 10px;font-size:22px;font-weight:700"></p>
 <label for="gmin">Não deixar cair de <strong id="gminv"></strong><input id="gmin" type="range" min="1000" max="4500" step="100"></label>
 <label for="giro">Trocar a marcha a <strong id="girov"></strong><input id="giro" type="range" min="1500" max="6500" step="100"></label>
@@ -119,7 +126,7 @@ h1{font-size:24px;line-height:1.1;margin:0}#est{margin:2px 0 12px}
 <label for="grave">Grave<input id="grave" type="range" min="0" max="100" value="50"></label>
 <label for="brilho">Escape aberto<input id="brilho" type="range" min="0" max="100" value="50"></label>
 <label class="c" for="pop"><input id="pop" type="checkbox" checked>Estouros ao soltar o pedal</label></div></div>
-<p>“GPS” segue a velocidade real e funciona em qualquer carro. “Teste” simula o carro com os pedais da tela. Para abrir como aplicativo no iPhone: toque em Compartilhar e depois em Adicionar à Tela de Início. Versão 0.15.</p>
+<p>“GPS” segue a velocidade real e funciona em qualquer carro. “Teste” simula o carro com os pedais da tela. Para abrir como aplicativo no iPhone: toque em Compartilhar e depois em Adicionar à Tela de Início. Versão 0.16.</p>
 </div></section></main>
 <script>{
 const $=i=>document.getElementById(i),cl=(x,a,b)=>Math.min(b,Math.max(a,x));
@@ -146,7 +153,7 @@ const AR2=[{id:'cao',n:'Cachorro'},{id:'lobo',n:'Lobo'},{id:'fogo',n:'Chamas'},{
 const PA=[{id:'clu',n:'Preparado'},{id:'pon',n:'Ponteiro'},{id:'dig',n:'Digital'},{id:'min',n:'Limpo'},{id:'cor',n:'Corrida'}];
 const VA=['bg','face','mark','red','low','lowink','line','sel'];
 // câmbio de verdade: km/h a cada 1.000 giros em cada marcha = última marcha ÷ relação
-const CB=[{id:'cspo',n:'Esportiva',d:'O app estica as marchas'},{id:'cmeu',n:'Do meu jeito',d:'Segue a minha faixa de giro'}];
+const CB=[{id:'cspo',n:'Esportiva',d:'O app estica as marchas'},{id:'cmeu',n:'Do meu jeito',d:'Segue a minha faixa de giro'},{id:'ccam',n:'Pela câmera',d:'Lê o conta-giros do carro'}];
 const CX2={gol:['Gol 1.0 três cilindros',[3.769,2.095,1.281,.927,.74],60],c5:['Outro, 5 marchas',[3.6,1.95,1.28,.95,.75],66],c6:['Outro, 6 marchas',[3.6,1.95,1.3,.97,.78,.65],80]};
 const kmil=()=>{const R=CX2[cfg.cx][1],u=cfg.u2/2;return R.map(x=>u*R[R.length-1]/x)};
 const TOP=[55,90,130,175,230],VMAX=180;
@@ -276,6 +283,40 @@ function carroReal(dt){const R=real;brk=0;let alvo=0;
   alvo=R.v<1?0:R.a<-1.5?0:cl(R.a/11+.1+.1*v/120,0,1)}
  else v=Math.max(0,v-25*dt);
  thr+=(alvo-thr)*Math.min(1,dt*(src==='byd'?14:5));if(v<.05)v=0}
+// ---------- leitura do conta-giros pela câmera ----------
+// Três marcas dizem onde está o eixo e a escala. Em cada ângulo mede-se o quanto aquela linha difere das vizinhas;
+// o que nunca se mexe (números, riscos) é descontado, e o que sobra é o ponteiro.
+const cm={on:false,st:null,rpm:0,t:-1e9,ed:true,n:6,p:{c:[.5,.6],a:[.27,.66],b:[.66,.3]},bg:null,ip:-1,ant:0,dr:0,trv:9,cv:null};
+try{const q=JSON.parse(localStorage.getItem('cam1'))||{};if(Number.isInteger(q.n)&&q.n>=3&&q.n<=8)cm.n=q.n;for(const k of['c','a','b'])if(q.p&&Array.isArray(q.p[k])&&q.p[k].length===2&&q.p[k].every(Number.isFinite))cm.p[k]=q.p[k].map(x=>cl(x,0,1))}catch{}
+const PI2=Math.PI*2,camSalva=()=>{try{localStorage.setItem('cam1',JSON.stringify({n:cm.n,p:cm.p}))}catch{}};
+function geo(w,h){const q=k=>[cm.p[k][0]*w,cm.p[k][1]*h],[cx,cy]=q('c'),[ax,ay]=q('a'),[bx,by]=q('b'),a1=Math.atan2(ay-cy,ax-cx),a2=Math.atan2(by-cy,bx-cx),sp=((a2-a1)%PI2+PI2)%PI2,k=sp/(cm.n-1);return{cx,cy,a1,sp,k,r1:Math.hypot(ax-cx,ay-cy),r2:Math.hypot(bx-cx,by-cy),vale:k>.17&&k<1.1}}
+function leCam(d,w,h,G){const J=16,passoA=.014,N=Math.floor((Math.min(8.3,(PI2-.5)/G.k)+.6)*G.k/passoA),a0=G.a1-1.3*G.k,P=new Float32Array(N*J*3),S=new Float32Array(N),V0=cm.pv&&cm.pv.length===P.length?cm.pv:null;
+ for(let i=0;i<N;i++){const th=a0+i*passoA,c=Math.cos(th),z=Math.sin(th),R=G.r1+(G.r2-G.r1)*cl((th-G.a1)/G.sp,0,1);for(let j=0;j<J;j++){const x=Math.round(G.cx+c*R*(.3+.028*j)),y=Math.round(G.cy+z*R*(.3+.028*j));if(x<0||y<0||x>=w||y>=h)continue;const o=(y*w+x)*4,m=(i*J+j)*3;P[m]=d[o];P[m+1]=d[o+1];P[m+2]=d[o+2]}}
+ if(V0)for(let i=0;i<P.length;i++)P[i]=V0[i]*.35+P[i]*.65;cm.pv=P;
+ for(const q of[7,13])for(let i=q;i<N-q;i++){const D=[];let r=0,g=0,b=0;for(let j=0;j<J;j++){const m=(i*J+j)*3,e=((i-q)*J+j)*3,f=((i+q)*J+j)*3,v=[0,1,2].map(u=>P[m+u]-(P[e+u]+P[f+u])/2);D.push(v);r+=v[0];g+=v[1];b+=v[2]}
+  r/=J;g/=J;b/=J;const M=Math.hypot(r,g,b);if(M<1)continue;let n=0;for(const v of D)if((v[0]*r+v[1]*g+v[2]*b)/M>.3*M)n++;S[i]=Math.max(S[i],M*(n/J)**2)}
+ return{S,a0,passoA,N}}
+function camQuadro(d,w,h,t){const G=geo(w,h);if(!G.vale)return null;const{S,a0,passoA,N}=leCam(d,w,h,G);if(!cm.bg||cm.bg.length!==N){cm.bg=Float32Array.from(S);cm.ip=-1;return null}
+ const B=cm.bg;let ip=-1,mx=0;const A=new Float32Array(N);for(let i=2;i<N-2;i++){const b=Math.max(B[i],B[i-1],B[i+1]);A[i]=Math.max(0,S[i]-b*.95);const p=A[i]*(cm.ip>=0&&t-cm.t<500?1+.6*Math.exp(-(((i-cm.ip)/18)**2)):1);if(p>mx){mx=p;ip=i}}
+ if(ip<0)return null;const pk=A[ip];let sec=0;for(let i=0;i<N;i++)if(Math.abs(i-ip)>9)sec=Math.max(sec,A[i]);const bom=pk>9&&pk>sec*1.35;
+ for(let i=0;i<N;i++)if(S[i]<B[i])B[i]+=(S[i]-B[i])*.35;else if(Math.abs(i-ip)>16)B[i]+=(S[i]-B[i])*(bom?.02:.012);else if(!bom)B[i]+=(S[i]-B[i])*.004;
+ if(!bom)return null;if(cm.ip>=0&&t-cm.t<500&&Math.abs(ip-cm.ip)>34){cm.sal=Math.abs(ip-(cm.si===undefined?-99:cm.si))<14?(cm.sal||0)+1:1;cm.si=ip;if(cm.sal<5)return null}else cm.sal=0;let sw=0,sx=0;for(let i=Math.max(0,ip-5);i<=Math.min(N-1,ip+5);i++){sw+=A[i];sx+=A[i]*i}const x=sx/sw;cm.ip=x;return cl(1000+((a0+x*passoA)-G.a1)/G.k*1000,0,9000)}
+const camVivo=()=>cm.on&&relogio()-cm.t<700;
+// o giro vem da câmera; o pedal é deduzido pela subida do giro, e a queda rápida vira barulho de troca
+function camPasso(dt,m){const era=rpm,al=on?cl(cm.rpm,Math.min(m.idle,700),m.red):0;rpm+=(al-rpm)*Math.min(1,dt*18);const d=(rpm-era)/Math.max(dt,.001);cm.dr+=(d-cm.dr)*Math.min(1,dt*9);cm.trv+=dt;
+ const q=cm.dr<-500?0:cl(cm.dr/1700+.1+.3*rpm/m.red,0,1);if(cm.dr<-1100&&thr>.3&&cm.trv>.8&&rpm>1200){trocou=true;corte=.22;cm.trv=0}thr+=(q-thr)*Math.min(1,dt*(q<thr?14:7));
+ if(v>4){const K=kmil();let b=1e9;K.forEach((k,i)=>{const e=Math.abs(Math.log(Math.max(v/k*1000,1)/Math.max(rpm,1)));if(e<b){b=e;if(corte<=0)g=i}})}else g=0}
+async function camLiga(q){if(!q){cm.on=false;if(cm.st)cm.st.getTracks().forEach(t=>t.stop());cm.st=null;$('cvd').srcObject=null}
+ else{try{cm.st=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720},frameRate:{ideal:60}}});$('cvd').srcObject=cm.st;await $('cvd').play().catch(()=>{});cm.on=true;cm.bg=cm.pv=null;cm.ed=true;cm.t=-1e9}catch{$('cst').textContent='Não consegui abrir a câmera. Permita o acesso à câmera para este site e tente de novo.';cm.on=false;return camTela()}}camTela();camTexto()}
+function camTela(){$('cab').textContent=cm.on?'Fechar a câmera':'Abrir a câmera';$('cvw').hidden=$('cct').hidden=!cm.on;$('ctr').textContent=cm.ed?'Travar as marcas':'Ajustar as marcas';$('cnm').value=cm.n;$('cnl').textContent=cm.n}
+function camTexto(){if(!cm.on)return;const G=geo($('cvd').videoWidth||4,$('cvd').videoHeight||3);$('cst').textContent=!G.vale?'Confira as marcas: elas não formam um conta-giros.':camVivo()?'Lendo: '+(Math.round(cm.rpm/50)*50).toLocaleString('pt-BR')+' giros':'Não estou vendo o ponteiro. Dê uma acelerada com o carro parado.'}
+function camDesenha(){const V=$('cvd'),O=$('cov'),w=O.width=O.clientWidth*2,h=O.height=O.clientHeight*2,x=O.getContext('2d'),G=geo(w,h);x.clearRect(0,0,w,h);const L=(a,r0,r1,c,l)=>{x.strokeStyle=c;x.lineWidth=l;x.beginPath();x.moveTo(G.cx+Math.cos(a)*r0,G.cy+Math.sin(a)*r0);x.lineTo(G.cx+Math.cos(a)*r1,G.cy+Math.sin(a)*r1);x.stroke()};
+ if(G.vale)for(let i=0;i<=8;i++){if(i*G.k>PI2-.2)break;const a=G.a1+(i-1)*G.k,R=G.r1+(G.r2-G.r1)*cl((i-1)/(cm.n-1),0,1);L(a,R*.88,R*1.12,'#35e06f',5)}
+ if(camVivo()){const a=G.a1+(cm.rpm/1000-1)*G.k;L(a,G.r1*.15,G.r1*1.05,'#ffe23a',7)}
+ if(cm.ed)for(const[k,t]of[['c','C'],['a','1'],['b',String(cm.n)]]){const[a,b]=[cm.p[k][0]*w,cm.p[k][1]*h];x.fillStyle='rgba(255,43,34,.35)';x.strokeStyle='#ff2b22';x.lineWidth=4;x.beginPath();x.arc(a,b,34,0,7);x.fill();x.stroke();x.beginPath();x.moveTo(a-8,b);x.lineTo(a+8,b);x.moveTo(a,b-8);x.lineTo(a,b+8);x.stroke();x.fillStyle='#fff';x.font='700 30px sans-serif';x.textAlign='center';x.fillText(t,a,b-44)}}
+function camLoop(){if(!cm.on)return;const V=$('cvd');if(V.readyState<2||!V.videoWidth)return;const w=480,h=Math.round(480*V.videoHeight/V.videoWidth);if(!cm.cv){cm.cv=document.createElement('canvas')}if(cm.cv.width!==w||cm.cv.height!==h){cm.cv.width=w;cm.cv.height=h}
+ const x=cm.cv.getContext('2d',{willReadFrequently:true});x.drawImage(V,0,0,w,h);const q=camQuadro(x.getImageData(0,0,w,h).data,w,h,relogio());if(q!==null){cm.rpm+=(q-cm.rpm)*(camVivo()?.6:1);cm.t=relogio()}camDesenha()}
+
 // troca no giro que o motorista escolheu; reduz só quando o giro cai bastante, como na rua
 function meuCambio(dt,m){const K=kmil(),R=Math.min(cfg.giro,m.red-200);g=Math.min(g,K.length-1);
  const sente=src==='gps'&&moVivo()&&mo.ve!==null;mo.ultimo+=dt;
@@ -287,7 +328,7 @@ function meuCambio(dt,m){const K=kmil(),R=Math.min(cfg.giro,m.red-200);g=Math.mi
 function passo(dt){const m=mot(),s=mod().s;
  if(src!=='demo')carroReal(dt);else{thr+=(pedal-thr)*Math.min(1,dt*9);brk=freio;
  const ac=brk?-38:thr*17*(1-(v/VMAX)**2)-(thr<.05?5:0);v=cl(v+ac*dt,0,VMAX)}
- corte-=dt;trocou=false;if(cfg.cb==='cmeu')return meuCambio(dt,m);const up=cl(.56+.39*thr+s,.4,.97),dn=up-.24;
+ corte-=dt;trocou=false;if(cfg.cb==='ccam'&&camVivo())return camPasso(dt,m);if(cfg.cb!=='cspo')return meuCambio(dt,m);const up=cl(.56+.39*thr+s,.4,.97),dn=up-.24;
  if(corte<=0){if(g<TOP.length-1&&v/TOP[g]>up){g++;corte=.16;trocou=true}else if(g>0&&v/TOP[g-1]<dn){g--;corte=.1}}
  let x=v/TOP[g];if(g===0)x=Math.max(x,thr*.45*(1-v/60));
  const alvo=on?m.idle+(m.red-m.idle)*cl(x,0,1):0;rpm+=(alvo-rpm)*Math.min(1,dt*(corte>0?16:9))}
@@ -483,10 +524,16 @@ CO.forEach(x=>$('c-'+x.id).onclick=()=>{cfg.co=x.id;salva();cores();mostrador();
 const titulo=()=>{document.querySelector('h1').textContent=cfg.nome.trim()||'Ronco EV'};
 $('nome').value=cfg.nome;$('nome').oninput=e=>{cfg.nome=e.target.value.slice(0,18);salva();titulo()};titulo();
 const adiT=()=>{$('adi').value=cfg.adi;$('adiv').textContent=num(cfg.adi,1)+' s'};$('adi').oninput=e=>{cfg.adi=cl(+e.target.value,0,2);salva();adiT()};adiT();
-const mil=x=>x.toLocaleString('pt-BR'),camT=()=>{$('gmin').value=cfg.gmin;$('gminv').textContent=mil(cfg.gmin)+' giros';$('fxt').textContent='Andar entre '+mil(cfg.gmin)+' e '+mil(cfg.giro)+' giros';$('cjeito').hidden=cfg.cb!=='cmeu';$('giro').value=cfg.giro;$('girov').textContent=cfg.giro.toLocaleString('pt-BR')+' giros';$('cx').value=cfg.cx;if(document.activeElement!==$('u2'))$('u2').value=cfg.u2;
+const mil=x=>x.toLocaleString('pt-BR'),camT=()=>{$('gmin').value=cfg.gmin;$('gminv').textContent=mil(cfg.gmin)+' giros';$('fxt').textContent='Andar entre '+mil(cfg.gmin)+' e '+mil(cfg.giro)+' giros';$('cjeito').hidden=cfg.cb!=='cmeu';$('ccx').hidden=cfg.cb!=='ccam';if(cfg.cb!=='ccam'&&cm.on)camLiga(false);$('giro').value=cfg.giro;$('girov').textContent=cfg.giro.toLocaleString('pt-BR')+' giros';$('cx').value=cfg.cx;if(document.activeElement!==$('u2'))$('u2').value=cfg.u2;
  const K=kmil();$('cinfo').textContent='Vai subir a marcha assim: '+K.slice(0,-1).map((k,i)=>(i+2)+'ª a '+Math.round(k*cfg.giro/1000)).join(', ')+' km/h.'};
 lista('cambios',CB,'cb',()=>{camT();mostrador()});$('cx').innerHTML=Object.keys(CX2).map(k=>`<option value="${k}">${CX2[k][0]}</option>`).join('');
 $('giro').oninput=e=>{cfg.giro=cl(+e.target.value,1500,6500);cfg.gmin=Math.min(cfg.gmin,cfg.giro-500);salva();camT();mostrador()};
+$('cnm').innerHTML=[3,4,5,6,7,8].map(n=>`<option value="${n}">${n}</option>`).join('');$('cnm').onchange=e=>{const n=+e.target.value;if(n>=3&&n<=8){cm.n=n;cm.bg=null;camSalva();camTela()}};
+$('cab').onclick=()=>camLiga(!cm.on);$('ctr').onclick=()=>{cm.ed=!cm.ed;camTela()};setInterval(camLoop,33);setInterval(camTexto,300);
+{const O=$('cov');let k=null;const at=e=>{const b=O.getBoundingClientRect();return[cl((e.clientX-b.left)/b.width,0,1),cl((e.clientY-b.top)/b.height,0,1),b]};
+ O.onpointerdown=e=>{if(!cm.ed)return;const[x,y,b]=at(e);let m=60;k=null;for(const q of['c','a','b']){const d=Math.hypot((cm.p[q][0]-x)*b.width,(cm.p[q][1]-y)*b.height);if(d<m){m=d;k=q}}if(k)O.setPointerCapture(e.pointerId)};
+ O.onpointermove=e=>{if(!k)return;const[x,y]=at(e);cm.p[k]=[x,y];cm.bg=cm.pv=null;cm.t=-1e9};O.onpointerup=O.onpointercancel=()=>{if(k)camSalva();k=null}}
+addEventListener('visibilitychange',()=>{if(document.hidden&&cm.on)camLiga(false)});
 $('mov').checked=cfg.mov;$('mov').onchange=e=>{cfg.mov=e.target.checked;salva();if(cfg.mov)ouveMov()};let movA='';
 setInterval(()=>{const x=!cfg.mov?'Desligado: o app usa só o GPS.':!mo.on?'Toque em “Ligar o motor” e permita o acesso ao movimento.':!mo.ok?'Aprendendo a posição do celular. Leva algumas arrancadas.':'Ativo: já sente o carro na hora.';if(x!==movA)$('movt').textContent=movA=x},500);
 $('gmin').oninput=e=>{cfg.gmin=cl(+e.target.value,1000,4500);cfg.giro=Math.max(cfg.giro,cfg.gmin+500);salva();camT();mostrador()};
