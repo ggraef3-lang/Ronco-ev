@@ -28,7 +28,7 @@ button,input{font:inherit}button{min-height:48px;border-radius:8px;border:2px so
 #aut p{margin:0}#aut .dd{display:grid;grid-template-columns:1fr 1fr}#aut .dd span{display:block;font-size:15px;margin-top:4px}#aut b{font-size:30px;margin:0}#apc{font-weight:700}#aut .tr{position:relative;height:12px;margin:10px 0 8px;border-radius:6px;background:var(--line);overflow:hidden}#aut .tr i{position:absolute;left:0;top:0;bottom:0;background:var(--lowink)}#aut.baixa{border-color:var(--red)}#aut.baixa .tr i{background:var(--red)}#aut .tr u{position:absolute;top:0;bottom:0;width:3px;background:var(--red)}
 #aut small{display:block;font-size:15px}
 h1{font-size:24px;line-height:1.1;margin:0}#est{margin:2px 0 12px}
-.real #ped,.real #auto{display:none}.anda .aj{display:none}#trava{display:none;margin:14px 0 0}.anda #trava{display:block}
+.real #ped,.real #auto{display:none}
 #aviso{position:fixed;top:0;left:0;right:0;bottom:0;z-index:9;background:var(--bg);overflow:auto}#aviso .in{max-width:640px;padding-top:6vh}#aviso h2{font-size:30px;line-height:1.1;margin:0 0 12px}#aviso li{margin-bottom:10px}#aviso ul{padding-left:20px}#aviso button{width:100%;background:#fff;color:#17100f;border-color:#fff;font-weight:700;font-size:20px}
 .cab{display:grid;gap:14px}
 #tac{display:block;width:100%;max-width:400px;margin:auto}
@@ -44,13 +44,13 @@ h1{font-size:24px;line-height:1.1;margin:0}#est{margin:2px 0 12px}
 </style>
 <div id="aviso" hidden><div class="in"><h2>Antes de ligar</h2><ul>
 <li>O som toca só dentro do carro. Mantenha um volume que deixe ouvir sirenes, buzinas e alertas do painel.</li>
-<li>Ajuste tudo com o carro parado. Em movimento, os ajustes ficam escondidos.</li>
+<li>Deixe tudo ajustado antes de sair. Com o carro andando, prefira que o passageiro mexa.</li>
 <li>Deixe o celular num suporte, com esta tela aberta. Se você trocar de aplicativo ou bloquear o celular, o som para.</li>
 <li>A marcha e o giro são imaginários. Use sempre o velocímetro do carro.</li>
 <li>A localização serve só para medir a velocidade. Ela fica no seu celular: não é enviada nem guardada.</li></ul><button id="ok">Entendi</button></div></div><main><div class="in"><h1>Ronco EV</h1><p id="est" role="status">Iniciando</p><button id="ugps" hidden>Seguir a velocidade do carro (GPS)</button><div class="cab">
 <svg id="tac" viewBox="0 0 400 372" role="img" aria-label="Painel virtual"></svg>
 <div><button id="liga" aria-pressed="false">Ligar o motor</button>
-<p id="trava">Ajustes liberados com o carro parado.</p><div id="vr"><button id="vme" aria-label="Diminuir o ronco">−</button><span>Volume do ronco <b id="vtx"></b></span><button id="vma" aria-label="Aumentar o ronco">+</button></div><p id="rl" hidden></p><div id="aut" hidden><div class="dd"><p><b id="atr"></b><span>percorridos</span></p><p><b id="akm"></b><span>restantes</span></p></div><div class="tr"><i id="abar"></i><u id="ares"></u></div><small id="apc"></small><small id="atx"></small></div><div class="ped" id="ped"><button id="freio"><i></i><span>Freio</span></button>
+<div id="vr"><button id="vme" aria-label="Diminuir o ronco">−</button><span>Volume do ronco <b id="vtx"></b></span><button id="vma" aria-label="Aumentar o ronco">+</button></div><p id="rl" hidden></p><div id="aut" hidden><div class="dd"><p><b id="atr"></b><span>percorridos</span></p><p><b id="akm"></b><span>restantes</span></p></div><div class="tr"><i id="abar"></i><u id="ares"></u></div><small id="apc"></small><small id="atx"></small></div><div class="ped" id="ped"><button id="freio"><i></i><span>Freio</span></button>
 <button id="acel"><i></i><span>Acelerador<small>segure; mais alto, mais fundo</small></span></button></div>
 <button id="auto" aria-pressed="false">Fazer um trajeto de teste (30 s)</button></div>
 </div></div>
@@ -115,7 +115,7 @@ h1{font-size:24px;line-height:1.1;margin:0}#est{margin:2px 0 12px}
 <label for="grave">Grave<input id="grave" type="range" min="0" max="100" value="50"></label>
 <label for="brilho">Escape aberto<input id="brilho" type="range" min="0" max="100" value="50"></label>
 <label class="c" for="pop"><input id="pop" type="checkbox" checked>Estouros ao soltar o pedal</label></div></div>
-<p>“GPS” segue a velocidade real e funciona em qualquer carro. “Teste” simula o carro com os pedais da tela. Para abrir como aplicativo no iPhone: toque em Compartilhar e depois em Adicionar à Tela de Início. Versão 0.11.</p>
+<p>“GPS” segue a velocidade real e funciona em qualquer carro. “Teste” simula o carro com os pedais da tela. Para abrir como aplicativo no iPhone: toque em Compartilhar e depois em Adicionar à Tela de Início. Versão 0.12.</p>
 </div></section></main>
 <script>{
 const $=i=>document.getElementById(i),cl=(x,a,b)=>Math.min(b,Math.max(a,x));
@@ -190,13 +190,14 @@ function monta(c){const G=x=>{const n=c.createGain();n.gain.value=x;return n},
  a.sh.connect(a.corpo).connect(a.esc).connect(a.lp);a.rg.connect(a.lp);a.lp.connect(a.hp).connect(a.niv);
  r.connect(a.tf).connect(a.tg).connect(a.sb);a.pg.connect(a.niv);
  const cp=c.createDynamicsCompressor();cp.threshold.value=-14;cp.ratio.value=8;cp.attack.value=.004;cp.release.value=.12;
- a.niv.connect(cp).connect(a.vol).connect(c.destination);a.sb.connect(a.vol);
+ a.niv.connect(cp).connect(a.vol);const li=c.createDynamicsCompressor(),teto=c.createWaveShaper(),tc=new Float32Array(2049);li.threshold.value=-9;li.knee.value=6;li.ratio.value=14;li.attack.value=.003;li.release.value=.09;
+ for(let i=0;i<2049;i++){const z=(i/1024-1)*1.6,q=Math.abs(z);tc[i]=Math.sign(z)*(q<.7?q:.7+.26*Math.tanh((q-.7)/.26))}teto.curve=tc;const ent=G(1/1.6);a.vol.connect(li).connect(ent).connect(teto).connect(c.destination);a.sb.connect(a.vol);
  a.w1.connect(a.wg).connect(a.sb);a.w2.connect(a.w2g).connect(a.sb);a.sc.type='sawtooth';const sf=F('lowpass',3200,.7);a.sc.connect(sf).connect(a.sg).connect(a.sb);tre.connect(a.sc.detune);
  for(const o of[a.w1,a.w2,a.sc])o.start();a.o1.start();a.o2.start();r.start();return a}
 function timbre(){if(!A)return;const m=mot();A.o1.setPeriodicWave(onda(A.c,m,.55));A.o2.setPeriodicWave(onda(A.c,m,1.5))}
 // volume do aparelho em dB (só o Android informa). Compensa para o ronco ficar no nível escolhido
 let apDb=null;
-const ganho=()=>{const g=(cfg.vol/100)**2*.42;if(!cfg.fixo||apDb===null||cfg.ref===null)return g;return Math.min(.42,g*Math.pow(10,(cfg.ref-apDb)/20))};
+const ganho=()=>{const g=(cfg.vol/100)**2*.57;if(!cfg.fixo||apDb===null||cfg.ref===null)return g;return Math.min(.57,g*Math.pow(10,(cfg.ref-apDb)/20))};
 function toca(a,s,quando){const t=quando===undefined?a.c.currentTime:quando,m=mot(),x=cl(s.rpm/m.red,0,1),k=.035,S=(p,y)=>p.setTargetAtTime(y,t,k),b=cfg.brilho/100;
  const f=Math.max(1,s.rpm/120);S(a.o1.frequency,f);S(a.o2.frequency,f);
  S(a.g1.gain,.75-.35*s.thr);S(a.g2.gain,.15+.75*s.thr);
@@ -206,7 +207,7 @@ function toca(a,s,quando){const t=quando===undefined?a.c.currentTime:quando,m=mo
  S(a.tf.frequency,w);S(a.tg.gain,.55*p*p);S(a.w1.frequency,w);S(a.w2.frequency,w*1.07);S(a.wg.gain,.07*p*p);S(a.w2g.gain,i.k===2?.06*p*p:0);
  S(a.sc.frequency,Math.max(60,s.rpm*.31));S(a.sb.gain,s.on?1.15:0);S(a.sg.gain,i.id==='sup'?(.015+.2*s.thr)*(.25+x)*.8:0);
  const lope=m.brap&&s.thr<.06&&x<.2?(t*3.6%1<.45?1.5:.45):1;
- S(a.niv.gain,s.on?lope*(.28+.3*x+.42*s.thr)*mod().g*(s.corte>0?.35:1):0);
+ S(a.niv.gain,s.on?lope*(.32+.3*x+.4*s.thr)*mod().g*(s.corte>0?.35:1):0);
  S(a.vol.gain,ganho())}
 function estouro(a,t,forca){const s=a.c.createBufferSource(),f=a.c.createBiquadFilter(),n=a.c.createGain();s.buffer=a.rb;
  f.type='bandpass';f.frequency.value=180+Math.random()*500;f.Q.value=.9;
