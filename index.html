@@ -117,7 +117,7 @@ const M=[
 {id:'v8',n:'V8 americano',d:'Grave, com marcha lenta embolada',idle:750,red:6500,f:[0,.125,.25,.375,.5,.625,.75,.875],p:[1,.45,.5,1,.48,1,.95,.42],q:26,t:1500},
 {id:'v10',n:'V10 aspirado',d:'Agudo e gritado em giro alto',idle:950,red:8700,f:[0,.1,.2,.3,.4,.5,.6,.7,.8,.9],p:[1,.82,1,.8,.97,.85,1,.8,.98,.83],q:46,t:2600},
 {id:'b6',n:'Seis cilindros',d:'Metálico e cheio',idle:850,red:7800,f:[0,1/6,2/6,.5,4/6,5/6],p:[1,.75,.95,.78,1,.72],q:34,t:2000},
-{id:'rot',n:'Rotativo',d:'Lenta cadenciada, pá-pá-pá, e giro muito alto',idle:900,red:9000,f:[0,.25,.5,.75],p:[1,.72,.92,.64],q:42,t:2700,brap:1},
+{id:'rot',n:'Rotativo',d:'Marcha lenta picotada, giro muito alto',idle:900,red:9000,f:[0,.25,.5,.75],p:[1,.4,.8,.3],q:42,t:2500,brap:1},
 {id:'t4',n:'Quatro cilindros',d:'Rouco, bom com turbo',idle:850,red:7000,f:[0,.25,.5,.75],p:[1,.86,.94,.82],q:24,t:1700},
 {id:'ev',n:'Futurista',d:'Não imita motor: zumbido de nave',idle:600,red:8000,h:{6:1,9:.6,12:.5,18:.3,24:.22,36:.12},q:30,t:2200}];
 const MD=[{id:'conf',n:'Conforto',s:-.14,g:.6},{id:'sport',n:'Esportivo',s:0,g:.85},{id:'pista',n:'Pista',s:.09,g:1}];
@@ -166,14 +166,14 @@ function monta(c){const G=x=>{const n=c.createGain();n.gain.value=x;return n},
  F=(t,f,q,d)=>{const n=c.createBiquadFilter();n.type=t;n.frequency.value=f;n.Q.value=q;n.gain.value=d||0;return n};
  const a={c,o1:c.createOscillator(),o2:c.createOscillator(),g1:G(0),g2:G(0),sh:c.createWaveShaper(),
   corpo:F('peaking',110,1,6),esc:F('peaking',420,1.4,5),lp:F('lowpass',900,.8),hp:F('highpass',32,.7),niv:G(0),vol:G(0),
-  rg:G(0),pulso:G(0),tg:G(0),tf:F('bandpass',3000,12),w1:c.createOscillator(),w2:c.createOscillator(),wg:G(0),w2g:G(0),sc:c.createOscillator(),sg:G(0),pg:G(1),o1g:G(1),bt:G(0),sb:G(1.15)};
+  rg:G(0),pulso:G(0),tg:G(0),tf:F('bandpass',3000,12),w1:c.createOscillator(),w2:c.createOscillator(),wg:G(0),w2g:G(0),sc:c.createOscillator(),sg:G(0),pg:G(1),sb:G(1.15)};
  const cv=new Float32Array(1025);for(let i=0;i<1025;i++)cv[i]=Math.tanh(2.2*(i/512-1));a.sh.curve=cv;a.sh.oversample='2x';
  const b=c.createBuffer(1,c.sampleRate*2,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;a.rb=b;
  const r=c.createBufferSource();r.buffer=b;r.loop=true;
  const lento=F('lowpass',9,.7),tre=G(14);r.connect(lento).connect(tre);tre.connect(a.o1.detune);tre.connect(a.o2.detune);
  a.o1.connect(a.g1).connect(a.sh);a.o2.connect(a.g2).connect(a.sh);
  const rf=F('bandpass',900,.6);r.connect(rf).connect(a.pulso).connect(a.rg);a.o1.connect(a.pulso.gain);
- const bs=c.createWaveShaper(),bl=G(1.15);bs.curve=cv;bs.oversample='2x';a.bt.connect(bs).connect(bl).connect(a.niv);a.sh.connect(a.o1g).connect(a.corpo).connect(a.esc).connect(a.lp);a.rg.connect(a.lp);a.lp.connect(a.hp).connect(a.niv);
+ a.sh.connect(a.corpo).connect(a.esc).connect(a.lp);a.rg.connect(a.lp);a.lp.connect(a.hp).connect(a.niv);
  r.connect(a.tf).connect(a.tg).connect(a.sb);a.pg.connect(a.niv);
  const cp=c.createDynamicsCompressor();cp.threshold.value=-14;cp.ratio.value=8;cp.attack.value=.004;cp.release.value=.12;
  a.niv.connect(cp).connect(a.vol).connect(c.destination);a.sb.connect(a.vol);
@@ -191,23 +191,9 @@ function toca(a,s,quando){const t=quando===undefined?a.c.currentTime:quando,m=mo
  const i=ind(),p=i.k?s.boost:0,w=(1700+5200*p)*(i.f||1);
  S(a.tf.frequency,w);S(a.tg.gain,.55*p*p);S(a.w1.frequency,w);S(a.w2.frequency,w*1.07);S(a.wg.gain,.07*p*p);S(a.w2g.gain,i.k===2?.06*p*p:0);
  S(a.sc.frequency,Math.max(60,s.rpm*.31));S(a.sb.gain,s.on?1.15:0);S(a.sg.gain,i.id==='sup'?(.015+.2*s.thr)*(.25+x)*.8:0);
- // no rotativo em baixa, quem toca são as batidas de bate(); o som contínuo entra conforme o giro sobe
- const lope=m.brap?1-.93*cad(s.rpm):1;S(a.bt.gain,s.on?1:0);
- S(a.o1g.gain,lope);
- S(a.niv.gain,s.on?(.28+.3*x+.42*s.thr)*mod().g*(s.corte>0?.35:1):0);
+ const lope=m.brap&&s.thr<.06&&x<.2?(t*3.6%1<.45?1.5:.45):1;
+ S(a.niv.gain,s.on?lope*(.28+.3*x+.42*s.thr)*mod().g*(s.corte>0?.35:1):0);
  S(a.vol.gain,ganho())}
-// rotativo: cada batida é um punhado de explosões juntas, com ataque seco, e depois um vão
-const cad=r=>cl((3900-r)/1700,0,1);
-let proxPa=0,contaPa=0,ondaPa=null;
-function bate(a,t,rpm,thr){const c=a.c,N=160;if(!ondaPa||ondaPa.c!==c){const re=new Float32Array(N),im=new Float32Array(N);for(let n=1;n<N;n++){const e=Math.exp(-n/30)/(1+n*.012),u=n*n*.31;re[n]=e*Math.cos(u);im[n]=e*Math.sin(u)}ondaPa={c,w:c.createPeriodicWave(re,im)}}
- const gap=60/(rpm*.45),d=Math.min(.115,gap*.72),b=cfg.brilho/100,k=cad(rpm),ac=contaPa++%4===0?1.12:1,G=2.6*k*ac*(.94+.12*Math.random())*(1+.35*thr);
- const o=c.createOscillator(),lp=c.createBiquadFilter(),pk=c.createBiquadFilter(),g=c.createGain(),f0=52+rpm*.012;
- o.setPeriodicWave(ondaPa.w);o.frequency.setValueAtTime(f0*1.22,t);o.frequency.exponentialRampToValueAtTime(f0*.82,t+d);
- pk.type='peaking';pk.frequency.value=165;pk.Q.value=1;pk.gain.value=9;lp.type='lowpass';lp.Q.value=1.1;lp.frequency.setValueAtTime(1300+3000*b,t);lp.frequency.exponentialRampToValueAtTime(380+500*b,t+d);
- g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(G,t+.005);g.gain.setValueAtTime(G,t+d*.3);g.gain.exponentialRampToValueAtTime(.002,t+d*1.25);
- o.connect(pk).connect(lp).connect(g).connect(a.bt);o.start(t);o.stop(t+d*1.3);
- const s=c.createBufferSource(),q=c.createBiquadFilter(),h=c.createGain();s.buffer=a.rb;q.type='bandpass';q.Q.value=.7;q.frequency.value=900+1300*b;
- h.gain.setValueAtTime(0,t);h.gain.linearRampToValueAtTime(G*(.28+.3*b),t+.003);h.gain.exponentialRampToValueAtTime(.001,t+d*.6);s.connect(q).connect(h).connect(a.bt);s.start(t,Math.random(),d);return gap*(.97+.06*Math.random())}
 function estouro(a,t,forca){const s=a.c.createBufferSource(),f=a.c.createBiquadFilter(),n=a.c.createGain();s.buffer=a.rb;
  f.type='bandpass';f.frequency.value=180+Math.random()*500;f.Q.value=.9;
  n.gain.setValueAtTime(0,t);n.gain.linearRampToValueAtTime(forca,t+.003);n.gain.exponentialRampToValueAtTime(.001,t+.07+Math.random()*.06);
@@ -383,7 +369,6 @@ function quadro(t){const bruto=(t-ant)/1000||0,dt=Math.min(.05,bruto);if(ant)auL
  const I=ind(),quer=I.k&&on?thr*cl(rpm/mot().red*1.7-.15,0,1):0;boost+=(quer-boost)*Math.min(1,dt*(quer>boost?I.sobe:5));pico=Math.max(boost,pico-dt*1.5);
  if(A&&on&&I.k&&pico>.22&&((era>.3&&thr<=.3&&pedal<.1)||corte===.16)){sopro(A,A.c.currentTime,cl(corte===.16?pico*.6:pico,0,1));pico=0;boost*=.35}
  if(A&&on){toca(A,{rpm,thr,on,corte,boost});
-  if(mot().brap&&rpm>400){const h=A.c.currentTime;if(proxPa<h)proxPa=h+.01;while(proxPa<h+.1&&cad(rpm)>0)proxPa+=bate(A,proxPa,rpm,thr)}
   if(cfg.pop&&!mot().h&&pedal===0&&era>.4&&thr<=.4&&rpm>mot().red*.45)for(let i=0,q=0,n=3+Math.random()*5|0;i<n;i++)estouro(A,A.c.currentTime+(q+=.04+Math.random()*.13),.5+Math.random()*.8)}
  pinta()}
 
