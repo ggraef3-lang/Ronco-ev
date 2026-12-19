@@ -102,6 +102,8 @@ h1{font-size:24px;line-height:1.1;margin:0}#est{margin:2px 0 12px}
 <h2>Turbo e compressor</h2><div class="op dois" id="sopros"></div>
 <label class="c" for="flu"><input id="flu" type="checkbox" checked>Flutter: faz “tututu” ao soltar o pedal, no lugar do espirro</label>
 <h2>De onde vem a velocidade</h2><div class="op dois" id="fontes" style="margin-bottom:20px"></div>
+<h2>Acompanhar o carro</h2><label for="adi">Adiantar o som em <strong id="adiv"></strong><input id="adi" type="range" min="0" max="2" step="0.1"></label>
+<p style="margin:0 0 20px;font-size:15px">Se o ronco chega atrasado, aumente. Se ele se adianta ao carro, diminua.</p>
 <h2>Troca de marcha</h2><div class="op dois" id="cambios" style="margin-bottom:14px"></div><div id="cjeito" hidden>
 <label for="giro">Trocar a marcha a <strong id="girov"></strong><input id="giro" type="range" min="1500" max="6500" step="100"></label>
 <label for="cx">Câmbio do carro<select id="cx"></select></label>
@@ -113,7 +115,7 @@ h1{font-size:24px;line-height:1.1;margin:0}#est{margin:2px 0 12px}
 <label for="grave">Grave<input id="grave" type="range" min="0" max="100" value="50"></label>
 <label for="brilho">Escape aberto<input id="brilho" type="range" min="0" max="100" value="50"></label>
 <label class="c" for="pop"><input id="pop" type="checkbox" checked>Estouros ao soltar o pedal</label></div></div>
-<p>“GPS” segue a velocidade real e funciona em qualquer carro. “Teste” simula o carro com os pedais da tela. Para abrir como aplicativo no iPhone: toque em Compartilhar e depois em Adicionar à Tela de Início. Versão 0.10.</p>
+<p>“GPS” segue a velocidade real e funciona em qualquer carro. “Teste” simula o carro com os pedais da tela. Para abrir como aplicativo no iPhone: toque em Compartilhar e depois em Adicionar à Tela de Início. Versão 0.11.</p>
 </div></section></main>
 <script>{
 const $=i=>document.getElementById(i),cl=(x,a,b)=>Math.min(b,Math.max(a,x));
@@ -143,11 +145,11 @@ const CB=[{id:'cspo',n:'Esportiva',d:'O app estica as marchas'},{id:'cmeu',n:'Do
 const CX2={gol:['Gol 1.0 três cilindros',[3.769,2.095,1.281,.927,.74],60],c5:['Outro, 5 marchas',[3.6,1.95,1.28,.95,.75],66],c6:['Outro, 6 marchas',[3.6,1.95,1.3,.97,.78,.65],80]};
 const kmil=()=>{const R=CX2[cfg.cx][1],u=cfg.u2/2;return R.map(x=>u*R[R.length-1]/x)};
 const TOP=[55,90,130,175,230],VMAX=180;
-let cfg={m:'v8',r:'sport',vol:60,grave:50,brilho:50,pop:true,i:'tur',flu:true,cb:'cspo',cx:'gol',u2:60,giro:2500,fixo:true,ref:null,co:'verm',pa:'pon',nome:'',fo:'gps'};
+let cfg={m:'v8',r:'sport',vol:60,grave:50,brilho:50,pop:true,i:'tur',flu:true,adi:.6,cb:'cspo',cx:'gol',u2:60,giro:2500,fixo:true,ref:null,co:'verm',pa:'pon',nome:'',fo:'gps'};
 try{const s=JSON.parse(localStorage.getItem('ronco1'))||{};
  if(M.some(x=>x.id===s.m))cfg.m=s.m;if(MD.some(x=>x.id===s.r))cfg.r=s.r;
  for(const k of['vol','grave','brilho'])if(Number.isFinite(s[k]))cfg[k]=cl(s[k],0,100);
- if(IN.some(x=>x.id===s.i))cfg.i=s.i;if(CO.some(x=>x.id===s.co))cfg.co=s.co;if(CB.some(x=>x.id===s.cb))cfg.cb=s.cb;if(Object.prototype.hasOwnProperty.call(CX2,s.cx))cfg.cx=s.cx;if(Number.isFinite(s.u2))cfg.u2=cl(s.u2,30,150);if(Number.isFinite(s.giro))cfg.giro=cl(s.giro,1500,6500);if(PA.some(x=>x.id===s.pa))cfg.pa=s.pa;if(typeof s.nome==='string')cfg.nome=s.nome.slice(0,18);if(Number.isFinite(s.ref))cfg.ref=cl(s.ref,-100,0);for(const k of['pop','flu','fixo'])if(typeof s[k]==='boolean')cfg[k]=s[k]}catch{}
+ if(IN.some(x=>x.id===s.i))cfg.i=s.i;if(CO.some(x=>x.id===s.co))cfg.co=s.co;if(Number.isFinite(s.adi))cfg.adi=cl(s.adi,0,2);if(CB.some(x=>x.id===s.cb))cfg.cb=s.cb;if(Object.prototype.hasOwnProperty.call(CX2,s.cx))cfg.cx=s.cx;if(Number.isFinite(s.u2))cfg.u2=cl(s.u2,30,150);if(Number.isFinite(s.giro))cfg.giro=cl(s.giro,1500,6500);if(PA.some(x=>x.id===s.pa))cfg.pa=s.pa;if(typeof s.nome==='string')cfg.nome=s.nome.slice(0,18);if(Number.isFinite(s.ref))cfg.ref=cl(s.ref,-100,0);for(const k of['pop','flu','fixo'])if(typeof s[k]==='boolean')cfg[k]=s[k]}catch{}
 const salva=()=>{try{localStorage.setItem('ronco1',JSON.stringify(cfg))}catch{}};
 const mot=()=>M.find(x=>x.id===cfg.m),mod=()=>MD.find(x=>x.id===cfg.r),ind=()=>IN.find(x=>x.id===cfg.i);
 let on=false,v=0,g=0,rpm=0,thr=0,brk=0,pedal=0,freio=0,auto=-1,corte=0,boost=0,pico=0,trocou=false,src='demo',real={v:0,p:0,n:0,t:0,a:0,ida:1e6,perm:true},A=null,ant=0;
@@ -158,7 +160,7 @@ const metros=(a,b)=>{const q=Math.PI/180,x=(b.lon-a.lon)*q*Math.cos((a.lat+b.lat
 function ponto(p){const c=p.coords,t=performance.now(),at={lat:c.latitude,lon:c.longitude,t:p.timestamp};let k=null;
  if(Number.isFinite(c.speed)&&c.speed>=0)k=c.speed*3.6;
  else if(ult&&c.accuracy<30&&at.t-ult.t>400){k=metros(ult,at)/(at.t-ult.t)*3600;if(k<6)k=0}
- ult=at;negado=false;if(k===null||k>300)return;gk=k<1.5?0:k;gt=t;gn++;anda3=k>8?anda3+1:0;if(fonteAt==='demo'&&anda3>=2)usaGps()}
+ ult=at;negado=false;if(k===null||k>300)return;gk=k<1.5?0:k;gt=t;gn++;real.lat=cl((Date.now()-p.timestamp)/1000,0,1.5)||0;anda3=k>8?anda3+1:0;if(fonteAt==='demo'&&anda3>=2)usaGps()}
 let anda3=0;
 const usaGps=()=>{cfg.fo='gps';salva();FO.forEach(x=>$('b-'+x.id).setAttribute('aria-pressed',x.id==='gps'));Nativo.fonte('gps')};
 function gps(q){if(wid!==null){navigator.geolocation.clearWatch(wid);wid=null}ult=null;
@@ -239,7 +241,8 @@ function sopro(a,t,p){const c=a.c,k=ind().k,R=(t0,dur,f0,f1,q,g)=>{const s=c.cre
 // velocidade real: da central (com pedal) ou do GPS (pedal estimado pela aceleração)
 function carroReal(dt){const R=real;brk=0;let alvo=0;
  if(src==='byd'){v+=(R.v-v)*Math.min(1,dt*8);alvo=R.p}
- else if(R.ida<3500){const prev=Math.max(0,R.v+R.a*Math.min(R.ida/1000,1));v+=(prev-v)*Math.min(1,dt*4);
+ else if(R.ida<3500){// o GPS conta o passado: soma a idade do ponto com o adianto e calcula a velocidade de agora
+  const h=Math.min(2.8,Math.min(R.ida/1000,1.2)+(R.lat||0)+cfg.adi),prev=R.v<1?0:cl(R.v+cl(R.a*h,-28,R.a>0?Math.min(22,6+R.v*.3):22),0,300);v+=(prev-v)*Math.min(1,dt*7);
   alvo=R.v<1?0:R.a<-1.5?0:cl(R.a/11+.1+.1*v/120,0,1)}
  else v=Math.max(0,v-25*dt);
  thr+=(alvo-thr)*Math.min(1,dt*(src==='byd'?14:5));if(v<.05)v=0}
@@ -410,6 +413,7 @@ CO.forEach(x=>$('c-'+x.id).onclick=()=>{cfg.co=x.id;salva();cores();CO.forEach(y
 // texto do usuário entra só por textContent, nunca como HTML
 const titulo=()=>{document.querySelector('h1').textContent=cfg.nome.trim()||'Ronco EV'};
 $('nome').value=cfg.nome;$('nome').oninput=e=>{cfg.nome=e.target.value.slice(0,18);salva();titulo()};titulo();
+const adiT=()=>{$('adi').value=cfg.adi;$('adiv').textContent=num(cfg.adi,1)+' s'};$('adi').oninput=e=>{cfg.adi=cl(+e.target.value,0,2);salva();adiT()};adiT();
 const camT=()=>{$('cjeito').hidden=cfg.cb!=='cmeu';$('giro').value=cfg.giro;$('girov').textContent=cfg.giro.toLocaleString('pt-BR')+' giros';$('cx').value=cfg.cx;if(document.activeElement!==$('u2'))$('u2').value=cfg.u2;
  const K=kmil();$('cinfo').textContent='Vai trocar em: '+K.slice(0,-1).map((k,i)=>(i+2)+'ª a '+Math.round(k*cfg.giro/1000)).join(', ')+' km/h.'};
 lista('cambios',CB,'cb',camT);$('cx').innerHTML=Object.keys(CX2).map(k=>`<option value="${k}">${CX2[k][0]}</option>`).join('');
@@ -456,7 +460,7 @@ $('pop').checked=cfg.pop;$('pop').onchange=e=>{cfg.pop=e.target.checked;salva()}
 let cls='',txt='';
 const tique=(f,vel,ped,n,ida,perm)=>{const R=real;
  if(f!==src){src=f;paraAuto();thr=0;if(f==='demo')v=0}
- if(f==='gps'&&n!==R.n){const t=performance.now(),d=(t-R.t)/1000;if(R.n&&d>.15&&d<4)R.a=R.a*.3+cl((vel-R.v)/d,-40,30)*.7;else R.a=0;R.n=n;R.t=t}
+ if(f==='gps'&&n!==R.n){const t=performance.now(),d=(t-R.t)/1000;if(R.n&&d>.15&&d<4){const an=cl((vel-R.v)/d,-40,30),cai=Math.abs(an)<Math.abs(R.a)||an*R.a<0;R.a=cai?an:R.a*.3+an*.7}else R.a=0;R.n=n;R.t=t}
  R.v=cl(+vel||0,0,300);R.p=cl(+ped||0,0,1);R.ida=+ida;R.perm=perm;
  const c=(f!=='demo'?'real ':'')+(f!=='demo'&&v>5?'anda':''),e=f==='demo'?'Modo teste: use os pedais da tela':f==='byd'?'Lendo velocidade e pedal do carro':!perm?'Sem permissão de localização. Libere a localização para este site nos ajustes do celular ou escolha “Teste”.':R.ida<3500?'Velocidade pelo GPS':'Procurando sinal de GPS';
  if(c!==cls)document.body.className=cls=c;if(e!==txt){$('est').textContent=txt=e;$('ugps').hidden=f!=='demo'}
