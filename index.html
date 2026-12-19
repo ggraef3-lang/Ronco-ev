@@ -80,6 +80,7 @@ h1{font-size:24px;line-height:1.1;margin:0}#est{margin:2px 0 12px}
 <div><h2>Motor</h2><div class="op" id="motores"></div>
 <h2 style="margin-top:22px">Sua tela</h2><div class="cores" id="cores" role="group" aria-label="Cor do painel"></div>
 <div class="op dois" id="paineis" style="margin-bottom:20px"></div>
+<div id="aq" hidden><p style="margin:0 0 8px">Desenho no conta-giros</p><div class="op dois" id="artes" style="margin-bottom:20px"></div></div>
 <label for="nome">Nome no painel<input id="nome" type="text" maxlength="18" autocomplete="off" placeholder="Ex.: Meu Dolphin"></label></div>
 <div><h2>Autonomia</h2>
 <label class="c" for="aon"><input id="aon" type="checkbox">Mostrar a autonomia no painel</label><div id="acfg" hidden><p style="margin:0 0 14px">Funciona só com o GPS do celular, mesmo em carro sem central.</p>
@@ -115,7 +116,7 @@ h1{font-size:24px;line-height:1.1;margin:0}#est{margin:2px 0 12px}
 <label for="grave">Grave<input id="grave" type="range" min="0" max="100" value="50"></label>
 <label for="brilho">Escape aberto<input id="brilho" type="range" min="0" max="100" value="50"></label>
 <label class="c" for="pop"><input id="pop" type="checkbox" checked>Estouros ao soltar o pedal</label></div></div>
-<p>“GPS” segue a velocidade real e funciona em qualquer carro. “Teste” simula o carro com os pedais da tela. Para abrir como aplicativo no iPhone: toque em Compartilhar e depois em Adicionar à Tela de Início. Versão 0.12.</p>
+<p>“GPS” segue a velocidade real e funciona em qualquer carro. “Teste” simula o carro com os pedais da tela. Para abrir como aplicativo no iPhone: toque em Compartilhar e depois em Adicionar à Tela de Início. Versão 0.13.</p>
 </div></section></main>
 <script>{
 const $=i=>document.getElementById(i),cl=(x,a,b)=>Math.min(b,Math.max(a,x));
@@ -138,18 +139,19 @@ const CO=[{id:'verm',n:'Vermelho',c:['#3a080b','#150304','#fbeeee','#ff4a4a','#1
 {id:'amar',n:'Amarelo',c:['#2a2410','#0d0b04','#fffbea','#ffd21f','#151207','#fffbea','#756a42','#8a6a00']},
 {id:'noite',n:'Noite',c:['#0b0c26','#05060f','#e9f7ff','#ff4b7d','#070818','#e9f7ff','#474b78','#b81d55']},
 {id:'prata',n:'Prata',c:['#2d3238','#f1f3f4','#15181b','#d8201b','#1a1d21','#f1f3f4','#69727c','#5b6672']}];
-const PA=[{id:'pon',n:'Ponteiro'},{id:'dig',n:'Digital'},{id:'min',n:'Limpo'},{id:'cor',n:'Corrida'}];
+const AR2=[{id:'cao',n:'Cachorro'},{id:'lobo',n:'Lobo'},{id:'fogo',n:'Chamas'},{id:'liso',n:'Sem desenho'}];
+const PA=[{id:'clu',n:'Preparado'},{id:'pon',n:'Ponteiro'},{id:'dig',n:'Digital'},{id:'min',n:'Limpo'},{id:'cor',n:'Corrida'}];
 const VA=['bg','face','mark','red','low','lowink','line','sel'];
 // câmbio de verdade: km/h a cada 1.000 giros em cada marcha = última marcha ÷ relação
 const CB=[{id:'cspo',n:'Esportiva',d:'O app estica as marchas'},{id:'cmeu',n:'Do meu jeito',d:'Você escolhe o giro'}];
 const CX2={gol:['Gol 1.0 três cilindros',[3.769,2.095,1.281,.927,.74],60],c5:['Outro, 5 marchas',[3.6,1.95,1.28,.95,.75],66],c6:['Outro, 6 marchas',[3.6,1.95,1.3,.97,.78,.65],80]};
 const kmil=()=>{const R=CX2[cfg.cx][1],u=cfg.u2/2;return R.map(x=>u*R[R.length-1]/x)};
 const TOP=[55,90,130,175,230],VMAX=180;
-let cfg={m:'v8',r:'sport',vol:60,grave:50,brilho:50,pop:true,i:'tur',flu:true,adi:.6,cb:'cspo',cx:'gol',u2:60,giro:2500,fixo:true,ref:null,co:'verm',pa:'pon',nome:'',fo:'gps'};
+let cfg={m:'v8',r:'sport',vol:60,grave:50,brilho:50,pop:true,i:'tur',flu:true,adi:.6,cb:'cspo',cx:'gol',u2:60,giro:2500,fixo:true,ref:null,co:'verm',pa:'clu',arte:'lobo',nome:'',fo:'gps'};
 try{const s=JSON.parse(localStorage.getItem('ronco1'))||{};
  if(M.some(x=>x.id===s.m))cfg.m=s.m;if(MD.some(x=>x.id===s.r))cfg.r=s.r;
  for(const k of['vol','grave','brilho'])if(Number.isFinite(s[k]))cfg[k]=cl(s[k],0,100);
- if(IN.some(x=>x.id===s.i))cfg.i=s.i;if(CO.some(x=>x.id===s.co))cfg.co=s.co;if(Number.isFinite(s.adi))cfg.adi=cl(s.adi,0,2);if(CB.some(x=>x.id===s.cb))cfg.cb=s.cb;if(Object.prototype.hasOwnProperty.call(CX2,s.cx))cfg.cx=s.cx;if(Number.isFinite(s.u2))cfg.u2=cl(s.u2,30,150);if(Number.isFinite(s.giro))cfg.giro=cl(s.giro,1500,6500);if(PA.some(x=>x.id===s.pa))cfg.pa=s.pa;if(typeof s.nome==='string')cfg.nome=s.nome.slice(0,18);if(Number.isFinite(s.ref))cfg.ref=cl(s.ref,-100,0);for(const k of['pop','flu','fixo'])if(typeof s[k]==='boolean')cfg[k]=s[k]}catch{}
+ if(IN.some(x=>x.id===s.i))cfg.i=s.i;if(CO.some(x=>x.id===s.co))cfg.co=s.co;if(Number.isFinite(s.adi))cfg.adi=cl(s.adi,0,2);if(CB.some(x=>x.id===s.cb))cfg.cb=s.cb;if(Object.prototype.hasOwnProperty.call(CX2,s.cx))cfg.cx=s.cx;if(Number.isFinite(s.u2))cfg.u2=cl(s.u2,30,150);if(Number.isFinite(s.giro))cfg.giro=cl(s.giro,1500,6500);if(AR2.some(x=>x.id===s.arte))cfg.arte=s.arte;if(s.arte&&PA.some(x=>x.id===s.pa))cfg.pa=s.pa;if(typeof s.nome==='string')cfg.nome=s.nome.slice(0,18);if(Number.isFinite(s.ref))cfg.ref=cl(s.ref,-100,0);for(const k of['pop','flu','fixo'])if(typeof s[k]==='boolean')cfg[k]=s[k]}catch{}
 const salva=()=>{try{localStorage.setItem('ronco1',JSON.stringify(cfg))}catch{}};
 const mot=()=>M.find(x=>x.id===cfg.m),mod=()=>MD.find(x=>x.id===cfg.r),ind=()=>IN.find(x=>x.id===cfg.i);
 let on=false,v=0,g=0,rpm=0,thr=0,brk=0,pedal=0,freio=0,auto=-1,corte=0,boost=0,pico=0,trocou=false,src='demo',real={v:0,p:0,n:0,t:0,a:0,ida:1e6,perm:true},A=null,ant=0;
@@ -372,7 +374,44 @@ function pista(fr){const m=mot(),mx=Math.ceil(m.red/1000)+1,S=document.querySele
  $('pont').setAttribute('transform',`rotate(${(-110+220*fr).toFixed(1)} 200 196)`);
  $('troca').setAttribute('fill',on&&rpm>m.red*.9?'var(--sel)':'#05050a');
  let h='';for(let i=0;i<5;i++){const z=((i+faixa)%5)/5,y=q=>260+112*q*q,w=q=>1+9*q*q,b=Math.min(1,z+.1);h+=`<path d="M${200-w(z)} ${y(z)}H${200+w(z)}L${200+w(b)} ${y(b)}H${200-w(b)}Z" fill="#fff" opacity=".8"/>`}$('fx').innerHTML=h}
-function mostrador(){if(cfg.pa==='cor')return corrida();if(cfg.pa!=='pon')return plano();const m=mot(),mx=Math.ceil(m.red/1000)+1;let h='<circle cx="200" cy="207" r="186" fill="#000" opacity=".28"/><circle cx="200" cy="200" r="186" fill="#17100f"/><circle cx="200" cy="200" r="174" fill="var(--face)"/>';
+// painel de carro preparado: capela, dois relógios grandes, dois pequenos, hodômetro e luzes de aviso
+const a3=(x,A=135)=>(-A+2*A*x-90)*Math.PI/180,p3=(cx,cy,x,q,A)=>[(cx+q*Math.cos(a3(x,A))).toFixed(1),(cy+q*Math.sin(a3(x,A))).toFixed(1)];
+// cor da luz de fundo para cada tema; o desenho é feito na cor da luz, como painel iluminado
+const LUZ={verm:'#fff0cf',azul:'#62ecf2',verde:'#86ffb6',roxo:'#dcaaff',amar:'#ffe55e',noite:'#ff86b6',prata:'#eef4fb'},VM='#ff2b22';
+// traço aceso: um halo largo e fraco por baixo, a linha viva por cima
+const neon=(d,w=3)=>`<path d="${d}" fill="none" stroke="var(--luz)" stroke-width="${w*3.2}" opacity=".16" stroke-linejoin="round" stroke-linecap="round"/><path d="${d}" fill="none" stroke="var(--luz)" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
+const esp=t=>`<g>${t}</g><g transform="scale(-1 1)">${t}</g>`;
+const LOBO=esp(neon('M0 -22L-11 -25L-34 -56L-44 -14L-54 10L-41 9L-45 24L-27 28L-17 40L-10 51L0 54')+neon('M-18 -28L-33 -44L-38 -20',2)+neon('M-39 -9L-14 4L-31 5Z',2.4)+neon('M-17 40L-12 33L-8 42L-5 35L0 37',2)+neon('M-11 -25L-20 14L-12 33',1.8)),
+ CHAMA=neon('M-60 46C-66 20 -54 6 -48 -16C-42 2 -34 4 -32 -8C-24 10 -28 20 -20 26C-20 2 -6 -16 -4 -52C14 -26 8 0 16 14C24 4 22 -14 34 -30C36 -8 48 2 46 20C52 16 54 10 54 2C64 22 62 36 56 48')+neon('M-38 50C-42 34 -34 26 -32 14C-24 28 -18 32 -12 34C-12 18 -2 8 0 -10C10 8 8 22 16 30C24 24 26 16 28 8C38 26 38 40 32 52',2.2),
+ PATA='<g fill="var(--luz)"><path d="M0 -2C20 -2 24 16 34 26C44 40 32 56 16 51C6 47 -6 47 -16 51C-32 56 -44 40 -34 26C-24 16 -20 -2 0 -2Z"/><ellipse cx="-17" cy="-34" rx="12.500" ry="18" transform="rotate(-8 -17 -34)"/><ellipse cx="17" cy="-34" rx="12.500" ry="18" transform="rotate(8 17 -34)"/><ellipse cx="-44" cy="-10" rx="11" ry="16" transform="rotate(-28 -44 -10)"/><ellipse cx="44" cy="-10" rx="11" ry="16" transform="rotate(28 44 -10)"/></g>',
+ CAO='<path d="M0 -50C30 -50 44 -30 44 -4C44 28 26 50 0 50C-26 50 -44 28 -44 -4C-44 -30 -30 -50 0 -50Z" fill="var(--luz)"/><path d="M-34 -42C-58 -38 -62 4 -50 26C-38 18 -36 -14 -26 -30Z" fill="#0a0c10" stroke="var(--luz)" stroke-width="3"/><path d="M34 -42C58 -38 62 4 50 26C38 18 36 -14 26 -30Z" fill="#0a0c10" stroke="var(--luz)" stroke-width="3"/><g fill="#0a0c10"><path d="M16 -38C32 -36 36 -18 30 -8C20 0 6 -8 6 -22C6 -32 10 -38 16 -38Z"/><circle cx="-18" cy="-20" r="7.500"/></g><circle cx="20" cy="-21" r="6" fill="var(--luz)"/><circle cx="-15.500" cy="-23" r="2.500" fill="var(--luz)"/>';
+const ARTES={liso:['',''],lobo:[LOBO,LOBO],fogo:[CHAMA,CHAMA],cao:[PATA,CAO]};
+function rel3(id,cx,cy,R,lab,red,ds,fs){const A=R-7,arco=(x0,x1,cor,w,o)=>`<path d="M${p3(cx,cy,x0,A)}A${A} ${A} 0 ${x1-x0>.667?1:0} 1 ${p3(cx,cy,x1,A)}" fill="none" stroke="${cor}" stroke-width="${w}" opacity="${o}"/>`,fim=red===null?1:red,n=lab.length-1,cheio=ds.includes('fill="var(--luz)"');
+ let h=`<circle cx="${cx}" cy="${cy}" r="${R+5}" fill="url(#aro)"/><circle cx="${cx}" cy="${cy}" r="${R+2}" fill="#030304"/><circle cx="${cx}" cy="${cy}" r="${R}" fill="#07090c"/><circle cx="${cx}" cy="${cy}" r="${R-2}" fill="url(#bri)"/><g transform="translate(${cx} ${cy}) scale(${(R/(red===null?110:98)).toFixed(3)})">${ds}</g>`+arco(0,fim,'var(--luz)',21,.13)+arco(0,fim,'var(--luz)',8.5,1);
+ if(red!==null)h+=arco(red,1,VM,21,.2)+arco(red,1,VM,8.5,1);
+ for(let i=0;i<=n*2;i++)h+=`<path d="M${p3(cx,cy,i/n/2,R-1)}L${p3(cx,cy,i/n/2,R-13)}" stroke="#07090c" stroke-width="${i%2?1.1:2.4}"/>`;
+ lab.forEach((t,i)=>{const x=i/n,[a,b]=p3(cx,cy,x,R-22),q=red!==null&&x>=red-.001;h+=`<text x="${a}" y="${+b+fs*.36}" font-size="${fs}" style="fill:${q?VM:'var(--luz)'}${cheio?';paint-order:stroke;stroke:#07090c;stroke-width:5px':''}">${t}</text>`});return h}
+const ponta=(id,cx,cy,L,w)=>`<g id="${id}"><path d="M${cx-w} ${cy}L${cx-1.2} ${cy-L}H${cx+1.2}L${cx+w} ${cy}Z" fill="${VM}" stroke="${VM}" stroke-opacity=".28" stroke-width="5"/><path d="M${cx-w} ${cy}L${cx-1.2} ${cy-L}H${cx+1.2}L${cx+w} ${cy}Z" fill="#ff4a3a"/></g><circle cx="${cx}" cy="${cy}" r="${w*3.1}" fill="#08090b" stroke="#24272c" stroke-width="1.5"/><circle cx="${cx-w*.7}" cy="${cy-w*.9}" r="${w*1.1}" fill="#fff" opacity=".07"/>`;
+function preparado(){const m=mot(),mx=Math.ceil(m.red/1000)+1,seq=(n,k=1)=>Array.from({length:n+1},(_,i)=>i*k),T=ARTES[cfg.arte],g2=gas();$('tac').style.setProperty('--luz',LUZ[cfg.co]||LUZ.prata);
+ const meia=(id,cx,cy,e,d,nome,verm)=>{const R=43,q=(a,b,c,w,o)=>`<path d="M${p3(cx,cy,a,R-7,75)}A${R-7} ${R-7} 0 0 1 ${p3(cx,cy,b,R-7,75)}" fill="none" stroke="${c}" stroke-width="${w}" opacity="${o}"/>`,[a,b]=verm;let h=`<circle cx="${cx}" cy="${cy}" r="${R+4}" fill="url(#aro)"/><circle cx="${cx}" cy="${cy}" r="${R+1}" fill="#030304"/><circle cx="${cx}" cy="${cy}" r="${R-1}" fill="url(#bri)"/>`;
+  for(const[w,o]of[[15,.14],[6,1]])h+=q(a===0?b:0,a===0?1:a,'var(--luz)',w,o)+q(a,b,VM,w,o);
+  for(let i=0;i<=8;i++)h+=`<path d="M${p3(cx,cy,i/8,R-2,75)}L${p3(cx,cy,i/8,R-12,75)}" stroke="#07090c" stroke-width="${i%4?1:2}"/>`;
+  return h+`<text x="${cx-25}" y="${cy+18}" font-size="13" style="fill:${a===0?VM:'var(--luz)'}">${e}</text><text x="${cx+25}" y="${cy+18}" font-size="13" style="fill:${a===0?'var(--luz)':VM}">${d}</text><text x="${cx}" y="${cy+34}" font-size="11" style="fill:var(--luz)">${nome}</text>`+ponta(id,cx,cy,32,2.8)};
+ $('tac').innerHTML=`<defs><linearGradient id="cap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--luz)" stop-opacity=".5"/><stop offset=".1" stop-color="var(--luz)" stop-opacity=".2"/><stop offset=".3" stop-color="var(--luz)" stop-opacity=".04"/><stop offset="1" stop-color="var(--luz)" stop-opacity=".02"/></linearGradient><linearGradient id="aro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#70767e"/><stop offset=".4" stop-color="#24272c"/><stop offset="1" stop-color="#3f444b"/></linearGradient><radialGradient id="bri"><stop offset=".35" stop-color="var(--luz)" stop-opacity=".02"/><stop offset="1" stop-color="var(--luz)" stop-opacity=".17"/></radialGradient></defs>
+ <path d="M6 128C8 42 70 6 200 6S392 42 394 128L398 330Q398 368 360 368H40Q2 368 2 330Z" fill="#14161a"/><path d="M6 128C8 42 70 6 200 6S392 42 394 128L398 330Q398 368 360 368H40Q2 368 2 330Z" fill="url(#cap)"/><path d="M18 134C20 62 78 26 200 26S380 62 382 134L386 324Q386 356 354 356H46Q14 356 14 324Z" fill="#050608"/>
+ ${rel3('a',106,142,87,seq(mx),m.red/1000/mx,T[0],17)}<text x="106" y="219" font-size="11" style="fill:var(--luz)">x1000 rpm</text>
+ ${rel3('b',294,142,87,seq(11,20),null,T[1],12.5)}<text x="294" y="219" font-size="11" style="fill:var(--luz)">km/h</text>
+ <g id="odo"></g>${ponta('n1',106,142,70,4.2)}${ponta('n2',294,142,70,4.2)}
+ ${meia('n3',74,300,'E',g2?'F':'C',g2?'tanque':'bateria',[0,.18])}${meia('n4',326,300,'0','1,5','turbo',[.78,1])}
+ <rect x="130" y="256" width="140" height="78" rx="10" fill="#000" stroke="#2a2d33" stroke-width="2"/><text id="kmh" x="182" y="312" font-size="46" style="fill:var(--luz)">0</text><text x="182" y="327" font-size="11" style="fill:var(--luz)">km/h</text><path d="M232 264V326" stroke="#2a2d33" stroke-width="2"/><text id="mar" x="251" y="308" font-size="38" style="fill:${VM}">N</text><text x="251" y="327" font-size="9.5" style="fill:var(--luz)">marcha</text>
+ <g id="sh"><circle cx="200" cy="52" r="15" fill="${VM}" opacity=".25"/><circle cx="200" cy="52" r="8" fill="${VM}"/></g>
+ <g id="l1" transform="translate(187 78)"><path d="M3 5H8V2H18V5H22L27 10V18H22L19 21H9L6 17H3Z" fill="#ffb02e"/></g><g id="l2" transform="translate(189 226)"><path d="M3 2H15V17H3ZM5 4V9H13V4ZM17 5L21 9V15Q19 18 17 15Z" fill="#ffb02e" fill-rule="evenodd"/></g>`}
+let odoAnt='';
+function pintaPrep(){const m=mot(),mx=Math.ceil(m.red/1000)+1,G=(id,x,cx,cy,A=135)=>$(id).setAttribute('transform',`rotate(${(-A+2*A*cl(x,0,1)).toFixed(1)} ${cx} ${cy})`);
+ G('n1',rpm/1000/mx,106,142);G('n2',v/220,294,142);G('n3',au.on?au.pct/100:0,74,300,75);G('n4',ind().id==='sup'?thr*rpm/m.red:boost*.9,326,300,75);
+ const o=rel[dia(Date.now())],k=((o?o.km:0)%1000).toFixed(1).padStart(5,'0');if(k!==odoAnt||!$('odo').firstChild){odoAnt=k;$('odo').innerHTML=k.split('').filter(c=>c!=='.').map((c,i)=>`<rect x="${266+i*14}" y="184" width="13" height="18" rx="2" fill="${i===3?'var(--luz)':'#15181c'}" stroke="#000"/><text x="${272.5+i*14}" y="198" font-size="13.5" style="fill:${i===3?'#101216':'var(--luz)'}">${c}</text>`).join('')}
+ const alvo=cfg.cb==='cmeu'?cfg.giro-150:m.red*.88,L=(id,q)=>$(id).setAttribute('opacity',q?1:.13);L('sh',on&&rpm>alvo);L('l1',!on);L('l2',au.on&&au.pct<=au.res)}
+function mostrador(){if(cfg.pa==='clu')return preparado();if(cfg.pa==='cor')return corrida();if(cfg.pa!=='pon')return plano();const m=mot(),mx=Math.ceil(m.red/1000)+1;let h='<circle cx="200" cy="207" r="186" fill="#000" opacity=".28"/><circle cx="200" cy="200" r="186" fill="#17100f"/><circle cx="200" cy="200" r="174" fill="var(--face)"/>';
  const r0=m.red/1000/mx;h+=`<path d="M${pt(r0,157)} A157 157 0 0 1 ${pt(1,157)}" fill="none" stroke="var(--red)" stroke-width="18"/>`;
  for(let i=0;i<=mx*2;i++){const x=i/mx/2,M=i%2===0;h+=`<path d="M${pt(x,166)} L${pt(x,M?144:154)}" stroke="var(--mark)" stroke-width="${M?5:2}"/>`;
   if(M){const[a,b]=pt(x,122);h+=`<text x="${a}" y="${+b+10}" font-size="30">${i/2}</text>`}}
@@ -380,7 +419,7 @@ function mostrador(){if(cfg.pa==='cor')return corrida();if(cfg.pa!=='pon')return
  <g id="pont"><path d="M194 226 L197.500 62 H202.500 L206 226Z" fill="var(--red)"/></g><circle cx="200" cy="200" r="28" fill="#17100f"/><text id="mar" x="200" y="211" font-size="32" style="fill:#fff">N</text>`;
  $('tac').innerHTML=h}
 function pinta(){const mx=Math.ceil(mot().red/1000)+1;const fr=cl(rpm/1000/mx,0,1);
- if(cfg.pa==='cor')pista(fr);else if(cfg.pa==='pon')$('pont').setAttribute('transform',`rotate(${ang(fr).toFixed(1)} 200 200)`);
+ if(cfg.pa==='clu')pintaPrep();else if(cfg.pa==='cor')pista(fr);else if(cfg.pa==='pon')$('pont').setAttribute('transform',`rotate(${ang(fr).toFixed(1)} 200 200)`);
  else if(cfg.pa==='min')$('bar').setAttribute('width',(340*fr).toFixed(1));
  else{document.querySelectorAll('.sg').forEach((e,i)=>e.setAttribute('opacity',i<Math.round(fr*SEG)?1:.15));$('rp').textContent=Math.round(rpm/50)*50}
  $('kmh').textContent=Math.round(v);$('mar').textContent=!on?'–':v<1&&thr<.03?'N':g+1;
@@ -408,9 +447,9 @@ function segura(id,fn){const b=$(id);const mv=e=>{const r=b.getBoundingClientRec
 segura('acel',x=>{if(auto<0)pedal=x});segura('freio',x=>{if(auto<0)freio=x?1:0});
 function lista(id,arr,k,dep){const d=()=>{$(id).innerHTML=arr.map(x=>`<button id="b-${x.id}" aria-pressed="${cfg[k]===x.id}">${x.n}${x.d?`<small>${x.d}</small>`:''}</button>`).join('');
  arr.forEach(x=>$('b-'+x.id).onclick=()=>{cfg[k]=x.id;salva();arr.forEach(y=>$('b-'+y.id).setAttribute('aria-pressed',y===x));dep()})};d()}
-lista('motores',M,'m',()=>{mostrador();timbre()});const trava=()=>{$('flu').disabled=!ind().k;$('flu').parentElement.style.opacity=ind().k?1:.55};lista('sopros',IN,'i',trava);lista('paineis',PA,'pa',()=>mostrador());
+lista('motores',M,'m',()=>{mostrador();timbre()});const trava=()=>{$('flu').disabled=!ind().k;$('flu').parentElement.style.opacity=ind().k?1:.55};lista('sopros',IN,'i',trava);const arT=()=>{$('aq').hidden=cfg.pa!=='clu';mostrador()};lista('paineis',PA,'pa',arT);lista('artes',AR2,'arte',arT);$('aq').hidden=cfg.pa!=='clu';
 $('cores').innerHTML=CO.map(x=>`<button id="c-${x.id}" aria-label="${x.n}" aria-pressed="${x.id===cfg.co}" style="background:linear-gradient(135deg,${x.c[0]} 50%,${x.c[3]} 50%)"></button>`).join('');
-CO.forEach(x=>$('c-'+x.id).onclick=()=>{cfg.co=x.id;salva();cores();CO.forEach(y=>$('c-'+y.id).setAttribute('aria-pressed',y===x))});cores();
+CO.forEach(x=>$('c-'+x.id).onclick=()=>{cfg.co=x.id;salva();cores();mostrador();CO.forEach(y=>$('c-'+y.id).setAttribute('aria-pressed',y===x))});cores();
 // texto do usuário entra só por textContent, nunca como HTML
 const titulo=()=>{document.querySelector('h1').textContent=cfg.nome.trim()||'Ronco EV'};
 $('nome').value=cfg.nome;$('nome').oninput=e=>{cfg.nome=e.target.value.slice(0,18);salva();titulo()};titulo();
@@ -446,7 +485,7 @@ const auTela=()=>{$('acfg').hidden=!au.on;$('aon').checked=au.on;$('amod').value
  $('arv').value=au.res;$('arvv').textContent=resTx();$('aar').checked=au.ar;$('ameta').value=au.meta?Math.round(au.meta):'';auPinta()};auTela();
 const muda=(id,ev,fn)=>$(id).addEventListener(ev,e=>{fn(e.target);auSalva();auPinta()});
 muda('aon','change',e=>{au.on=e.checked;auTela()});
-muda('amod','change',e=>{if(!Object.prototype.hasOwnProperty.call(EV,e.value))return;au.mod=e.value;au.cr=0;au.aj=au.fm=1;au.km=0;au.p0=au.pct;auTela()});
+muda('amod','change',e=>{if(!Object.prototype.hasOwnProperty.call(EV,e.value))return;au.mod=e.value;setTimeout(mostrador);au.cr=0;au.aj=au.fm=1;au.km=0;au.p0=au.pct;auTela()});
 for(const[i,k,a,b]of[['atq','tq',5,200],['akml','kml',2,40],['acap','cap',5,200],['aalc','alc',30,1500],['ameta','meta',0,2000]])muda(i,'input',e=>{const n=parseFloat(e.value);if(Number.isFinite(n))au[k]=cl(n,a,b);else if(k==='meta')au.meta=0});
 muda('arv','input',e=>{au.res=+e.value;$('arvv').textContent=resTx()});muda('aar','change',e=>{au.ar=e.checked});
 $('apct').oninput=e=>{$('apv').textContent=e.target.value+'%';$('amsg').textContent='Toque em “Salvar '+nomeT()+'” para usar este valor.'};
