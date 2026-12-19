@@ -182,7 +182,7 @@ function monta(c){const G=x=>{const n=c.createGain();n.gain.value=x;return n},
 function timbre(){if(!A)return;const m=mot();A.o1.setPeriodicWave(onda(A.c,m,.55));A.o2.setPeriodicWave(onda(A.c,m,1.5))}
 // volume do aparelho em dB (só o Android informa). Compensa para o ronco ficar no nível escolhido
 let apDb=null;
-const ganho=()=>{const g=(cfg.vol/100)**2*.56;if(!cfg.fixo||apDb===null||cfg.ref===null)return g;return Math.min(.56,g*Math.pow(10,(cfg.ref-apDb)/20))};
+const ganho=()=>{const g=(cfg.vol/100)**2*.47;if(!cfg.fixo||apDb===null||cfg.ref===null)return g;return Math.min(.47,g*Math.pow(10,(cfg.ref-apDb)/20))};
 function toca(a,s,quando){const t=quando===undefined?a.c.currentTime:quando,m=mot(),x=cl(s.rpm/m.red,0,1),k=.035,S=(p,y)=>p.setTargetAtTime(y,t,k),b=cfg.brilho/100;
  const f=Math.max(1,s.rpm/120);S(a.o1.frequency,f);S(a.o2.frequency,f);
  S(a.g1.gain,.75-.35*s.thr);S(a.g2.gain,.15+.75*s.thr);
@@ -204,8 +204,19 @@ function sopro(a,t,p){const c=a.c,k=ind().k,R=(t0,dur,f0,f1,q,g)=>{const s=c.cre
   n.gain.setValueAtTime(0,t0);n.gain.linearRampToValueAtTime(g,t0+.006);n.gain.exponentialRampToValueAtTime(.001,t0+dur);
   s.connect(f).connect(n).connect(a.sb);s.start(t0,Math.random(),dur+.05)};
  if(!cfg.flu)return R(t,.28+.3*p,4800,1700,.8,1.3*p);
- for(let j=0;j<k;j++){let q=t+j*.028,d=.048/(j?1.15:1);const n=Math.round(5+7*p);
-  for(let i=0;i<n;i++){const e=1-i/n;R(q,d*.85,(1500+900*e)*(j?1.25:1),(700+300*e)*(j?1.25:1),2.2,2.6*p*(.25+.75*e)/Math.sqrt(k));q+=d;d*=1.07}}}
+ // flutter: cada batida é uma nota que cai (o ar voltando pelo compressor) com um sopro junto
+ const bat=(t0,f0,g,ar)=>{const o=c.createOscillator(),o2=c.createOscillator(),m=c.createGain(),m2=c.createGain(),f=c.createBiquadFilter(),d=.05+.012*Math.random();
+  o.type='triangle';o2.type='sawtooth';m2.gain.value=.3;for(const x of[o,o2]){x.frequency.setValueAtTime(f0*1.1,t0);x.frequency.exponentialRampToValueAtTime(f0*.86,t0+d+.03)}
+  f.type='lowpass';f.frequency.setValueAtTime(3200,t0);f.frequency.exponentialRampToValueAtTime(1300,t0+d);
+  m.gain.setValueAtTime(0,t0);m.gain.linearRampToValueAtTime(g,t0+.007);m.gain.linearRampToValueAtTime(g*.45,t0+d*.42);m.gain.linearRampToValueAtTime(g*.95,t0+d*.62);m.gain.exponentialRampToValueAtTime(.001,t0+d+.035);
+  o.connect(f);o2.connect(m2).connect(f);f.connect(m).connect(a.sb);for(const x of[o,o2]){x.start(t0);x.stop(t0+d+.05)}
+  R(t0,d+.03,2300,1100,.6,ar);R(t0+.004,d,5200,3600,.5,ar*.55)};
+ const n=Math.round(4+3*p),A=[1,1,.9,.75,.55,.36,.22],H=[1000,880,800,745,695,655,625],F=(.35+.65*p)*.5/Math.sqrt(k);
+ for(let j=0;j<k;j++){let q=t+.012+j*.057;for(let i=0;i<n;i++){const w=1+.05*(Math.random()-.5);bat(q,H[i]*(j?1.16:1)*w,A[i]*F,A[i]*F*(i<3?3:1.9));q+=.114*(j?.96:1)*(1+.14*(Math.random()-.5))}}
+ R(t,.35,5200,3000,.5,.6*p);R(t,n*.114+.45,1900,900,.35,.5*p);R(t,n*.114+.3,6500,4200,.4,.38*p); // chiado do ar, que continua entre as batidas
+ // assobio da turbina perdendo giro, tremendo junto com as batidas
+ const o=c.createOscillator(),g=c.createGain(),l=c.createOscillator(),lg=c.createGain(),T=n*.114+.35;o.frequency.setValueAtTime(5000,t);o.frequency.exponentialRampToValueAtTime(3800,t+T);l.frequency.value=8.8;lg.gain.value=130;l.connect(lg).connect(o.frequency);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.045*p,t+.08);g.gain.exponentialRampToValueAtTime(.0005,t+T);o.connect(g).connect(a.sb);for(const x of[o,l]){x.start(t);x.stop(t+T)}}
 
 // ---------- carro e câmbio virtual ----------
 // velocidade real: da central (com pedal) ou do GPS (pedal estimado pela aceleração)
