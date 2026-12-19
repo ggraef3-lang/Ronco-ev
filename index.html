@@ -15,7 +15,7 @@ button,input{font:inherit}button{min-height:48px;border-radius:8px;border:2px so
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-#vr{display:grid;grid-template-columns:64px 1fr 64px;align-items:center;text-align:center;margin-top:12px}#vr button{background:transparent;color:var(--ink);font-size:28px;font-weight:700;line-height:1;height:56px}#vr b{font-size:22px}
+#ugps{width:100%;margin-bottom:12px;background:#fff;color:#17100f;border-color:#fff;font-weight:700}#vr{display:grid;grid-template-columns:64px 1fr 64px;align-items:center;text-align:center;margin-top:12px}#vr button{background:transparent;color:var(--ink);font-size:28px;font-weight:700;line-height:1;height:56px}#vr b{font-size:22px}
 #rl{margin:12px 0 0;font-size:16px}#rl b{font-weight:700}
 #rel{margin-bottom:30px}#rel .cab2{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}#rel .cab2 button{width:48px;background:transparent;color:inherit;border-color:var(--line);font-size:22px;line-height:1}#rel .cab2 button:disabled{opacity:.35}
 #rel .dois2{display:grid;grid-template-columns:1fr 1fr}#rel .dois2 p,#rel .qt p{margin:0}#rel .dois2 b{display:block;font-size:30px;line-height:1.1}#rel .dois2 span{display:flex;align-items:center}#rel .dois2 span:before{content:'';width:12px;height:12px;border-radius:3px;margin-right:7px;background:var(--red)}#rel .dois2 p+p span:before{background:var(--lowink)}
@@ -47,7 +47,7 @@ h1{font-size:24px;line-height:1.1;margin:0}#est{margin:2px 0 12px}
 <li>Ajuste tudo com o carro parado. Em movimento, os ajustes ficam escondidos.</li>
 <li>Deixe o celular num suporte, com esta tela aberta. Se você trocar de aplicativo ou bloquear o celular, o som para.</li>
 <li>A marcha e o giro são imaginários. Use sempre o velocímetro do carro.</li>
-<li>A localização serve só para medir a velocidade. Ela fica no seu celular: não é enviada nem guardada.</li></ul><button id="ok">Entendi</button></div></div><main><div class="in"><h1>Ronco EV</h1><p id="est" role="status">Iniciando</p><div class="cab">
+<li>A localização serve só para medir a velocidade. Ela fica no seu celular: não é enviada nem guardada.</li></ul><button id="ok">Entendi</button></div></div><main><div class="in"><h1>Ronco EV</h1><p id="est" role="status">Iniciando</p><button id="ugps" hidden>Seguir a velocidade do carro (GPS)</button><div class="cab">
 <svg id="tac" viewBox="0 0 400 372" role="img" aria-label="Painel virtual"></svg>
 <div><button id="liga" aria-pressed="false">Ligar o motor</button>
 <p id="trava">Ajustes liberados com o carro parado.</p><div id="vr"><button id="vme" aria-label="Diminuir o ronco">−</button><span>Volume do ronco <b id="vtx"></b></span><button id="vma" aria-label="Aumentar o ronco">+</button></div><p id="rl" hidden></p><div id="aut" hidden><div class="dd"><p><b id="atr"></b><span>percorridos</span></p><p><b id="akm"></b><span>restantes</span></p></div><div class="tr"><i id="abar"></i><u id="ares"></u></div><small id="apc"></small><small id="atx"></small></div><div class="ped" id="ped"><button id="freio"><i></i><span>Freio</span></button>
@@ -108,7 +108,7 @@ h1{font-size:24px;line-height:1.1;margin:0}#est{margin:2px 0 12px}
 <label for="grave">Grave<input id="grave" type="range" min="0" max="100" value="50"></label>
 <label for="brilho">Escape aberto<input id="brilho" type="range" min="0" max="100" value="50"></label>
 <label class="c" for="pop"><input id="pop" type="checkbox" checked>Estouros ao soltar o pedal</label></div></div>
-<p>“GPS” segue a velocidade real e funciona em qualquer carro. “Teste” simula o carro com os pedais da tela. Para abrir como aplicativo no iPhone: toque em Compartilhar e depois em Adicionar à Tela de Início.</p>
+<p>“GPS” segue a velocidade real e funciona em qualquer carro. “Teste” simula o carro com os pedais da tela. Para abrir como aplicativo no iPhone: toque em Compartilhar e depois em Adicionar à Tela de Início. Versão 0.9.</p>
 </div></section></main>
 <script>{
 const $=i=>document.getElementById(i),cl=(x,a,b)=>Math.min(b,Math.max(a,x));
@@ -138,7 +138,7 @@ let cfg={m:'v8',r:'sport',vol:60,grave:50,brilho:50,pop:true,i:'tur',flu:true,fi
 try{const s=JSON.parse(localStorage.getItem('ronco1'))||{};
  if(M.some(x=>x.id===s.m))cfg.m=s.m;if(MD.some(x=>x.id===s.r))cfg.r=s.r;
  for(const k of['vol','grave','brilho'])if(Number.isFinite(s[k]))cfg[k]=cl(s[k],0,100);
- if(IN.some(x=>x.id===s.i))cfg.i=s.i;if(CO.some(x=>x.id===s.co))cfg.co=s.co;if(PA.some(x=>x.id===s.pa))cfg.pa=s.pa;if(typeof s.nome==='string')cfg.nome=s.nome.slice(0,18);if(FO.some(x=>x.id===s.fo))cfg.fo=s.fo;if(Number.isFinite(s.ref))cfg.ref=cl(s.ref,-100,0);for(const k of['pop','flu','fixo'])if(typeof s[k]==='boolean')cfg[k]=s[k]}catch{}
+ if(IN.some(x=>x.id===s.i))cfg.i=s.i;if(CO.some(x=>x.id===s.co))cfg.co=s.co;if(PA.some(x=>x.id===s.pa))cfg.pa=s.pa;if(typeof s.nome==='string')cfg.nome=s.nome.slice(0,18);if(Number.isFinite(s.ref))cfg.ref=cl(s.ref,-100,0);for(const k of['pop','flu','fixo'])if(typeof s[k]==='boolean')cfg[k]=s[k]}catch{}
 const salva=()=>{try{localStorage.setItem('ronco1',JSON.stringify(cfg))}catch{}};
 const mot=()=>M.find(x=>x.id===cfg.m),mod=()=>MD.find(x=>x.id===cfg.r),ind=()=>IN.find(x=>x.id===cfg.i);
 let on=false,v=0,g=0,rpm=0,thr=0,brk=0,pedal=0,freio=0,auto=-1,corte=0,boost=0,pico=0,src='demo',real={v:0,p:0,n:0,t:0,a:0,ida:1e6,perm:true},A=null,ant=0;
@@ -149,11 +149,14 @@ const metros=(a,b)=>{const q=Math.PI/180,x=(b.lon-a.lon)*q*Math.cos((a.lat+b.lat
 function ponto(p){const c=p.coords,t=performance.now(),at={lat:c.latitude,lon:c.longitude,t:p.timestamp};let k=null;
  if(Number.isFinite(c.speed)&&c.speed>=0)k=c.speed*3.6;
  else if(ult&&c.accuracy<30&&at.t-ult.t>400){k=metros(ult,at)/(at.t-ult.t)*3600;if(k<6)k=0}
- ult=at;negado=false;if(k===null||k>300)return;gk=k<1.5?0:k;gt=t;gn++}
+ ult=at;negado=false;if(k===null||k>300)return;gk=k<1.5?0:k;gt=t;gn++;anda3=k>8?anda3+1:0;if(fonteAt==='demo'&&anda3>=2)usaGps()}
+let anda3=0;
+const usaGps=()=>{cfg.fo='gps';salva();FO.forEach(x=>$('b-'+x.id).setAttribute('aria-pressed',x.id==='gps'));Nativo.fonte('gps')};
 function gps(q){if(wid!==null){navigator.geolocation.clearWatch(wid);wid=null}ult=null;
  if(q&&navigator.geolocation)wid=navigator.geolocation.watchPosition(ponto,e=>{if(e.code===1)negado=true},{enableHighAccuracy:true,maximumAge:0,timeout:20000});else if(q)negado=true}
 async function tela(q){try{if(q&&!luz&&navigator.wakeLock){luz=await navigator.wakeLock.request('screen');luz.addEventListener('release',()=>luz=null)}else if(!q&&luz)await luz.release()}catch{}}
-const Nativo={fonte(f){fonteAt=f;gps(f==='gps')},ligado(q){tela(q)}};
+// no modo Teste o GPS segue ligado em segundo plano: se o carro andar, o app volta sozinho para o GPS
+const Nativo={fonte(f){fonteAt=f;if(f==='gps'||wid===null)gps(f==='gps')},ligado(q){tela(q)}};
 try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch{}
 
 // ---------- som ----------
@@ -435,7 +438,7 @@ const tique=(f,vel,ped,n,ida,perm)=>{const R=real;
  if(f==='gps'&&n!==R.n){const t=performance.now(),d=(t-R.t)/1000;if(R.n&&d>.15&&d<4)R.a=R.a*.3+cl((vel-R.v)/d,-40,30)*.7;else R.a=0;R.n=n;R.t=t}
  R.v=cl(+vel||0,0,300);R.p=cl(+ped||0,0,1);R.ida=+ida;R.perm=perm;
  const c=(f!=='demo'?'real ':'')+(f!=='demo'&&v>5?'anda':''),e=f==='demo'?'Modo teste: use os pedais da tela':f==='byd'?'Lendo velocidade e pedal do carro':!perm?'Sem permissão de localização. Libere a localização para este site nos ajustes do celular ou escolha “Teste”.':R.ida<3500?'Velocidade pelo GPS':'Procurando sinal de GPS';
- if(c!==cls)document.body.className=cls=c;if(e!==txt)$('est').textContent=txt=e;
+ if(c!==cls)document.body.className=cls=c;if(e!==txt){$('est').textContent=txt=e;$('ugps').hidden=f!=='demo'}
  quadro(performance.now())};
 const desliga=()=>{if(on){paraAuto();liga(false)}};
 const diz=(k,x)=>{Nativo[k](x)};
@@ -443,6 +446,7 @@ lista('fontes',FO,'fo',()=>diz('fonte',cfg.fo));
 let visto=false;try{visto=localStorage.getItem('aviso1')==='1'}catch{}
 const abre=()=>diz('fonte',cfg.fo);
 if(visto)abre();else{$('aviso').hidden=false;$('ok').onclick=()=>{try{localStorage.setItem('aviso1','1')}catch{}$('aviso').hidden=true;abre()}}
+$('ugps').onclick=()=>{paraAuto();gps(true);usaGps()};
 mostrador();
 document.addEventListener('visibilitychange',()=>{if(document.hidden)desliga();else if(fonteAt==='gps')gps(true)});
 (function laco(){tique(fonteAt,gk,0,gn,gn?performance.now()-gt:999999,!negado);requestAnimationFrame(laco)})();
