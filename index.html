@@ -217,7 +217,12 @@ function sopro(a,t,p){const c=a.c,k=ind().k,R=(t0,dur,f0,f1,q,g)=>{const s=c.cre
   f.type='bandpass';f.Q.value=q;f.frequency.setValueAtTime(f0,t0);f.frequency.exponentialRampToValueAtTime(f1,t0+dur);
   n.gain.setValueAtTime(0,t0);n.gain.linearRampToValueAtTime(g,t0+.006);n.gain.exponentialRampToValueAtTime(.001,t0+dur);
   s.connect(f).connect(n).connect(a.sb);s.start(t0,Math.random(),dur+.05)};
- if(!cfg.flu)return R(t,.28+.3*p,4800,1700,.8,1.3*p);
+ if(!cfg.flu){ // espirro: a válvula abre de uma vez, segura o jato de ar e vai fechando
+  const L=.55+.65*p,jato=(f0,f1,q,g)=>{const s=c.createBufferSource(),f=c.createBiquadFilter(),n=c.createGain();s.buffer=a.rb;f.type='bandpass';f.Q.value=q;
+    f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+L);
+    n.gain.setValueAtTime(0,t);n.gain.linearRampToValueAtTime(g,t+.012);n.gain.linearRampToValueAtTime(g*.62,t+.1);n.gain.linearRampToValueAtTime(g*.42,t+L*.5);n.gain.exponentialRampToValueAtTime(.001,t+L);
+    s.connect(f).connect(n).connect(a.sb);s.start(t,Math.random()*.4,L+.05)};
+  jato(5200,2300,.6,.95*p);jato(2600,900,1.1,.6*p);return}
  // flutter: cada batida é uma nota que cai (o ar voltando pelo compressor) com um sopro junto
  const bat=(t0,f0,g,ar)=>{const o=c.createOscillator(),o2=c.createOscillator(),m=c.createGain(),m2=c.createGain(),f=c.createBiquadFilter(),d=.05+.012*Math.random();
   o.type='triangle';o2.type='sawtooth';m2.gain.value=.3;for(const x of[o,o2]){x.frequency.setValueAtTime(f0*1.1,t0);x.frequency.exponentialRampToValueAtTime(f0*.86,t0+d+.03)}
