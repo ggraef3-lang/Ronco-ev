@@ -182,7 +182,7 @@ function monta(c){const G=x=>{const n=c.createGain();n.gain.value=x;return n},
 function timbre(){if(!A)return;const m=mot();A.o1.setPeriodicWave(onda(A.c,m,.55));A.o2.setPeriodicWave(onda(A.c,m,1.5))}
 // volume do aparelho em dB (só o Android informa). Compensa para o ronco ficar no nível escolhido
 let apDb=null;
-const ganho=()=>{const g=(cfg.vol/100)**2*.47;if(!cfg.fixo||apDb===null||cfg.ref===null)return g;return Math.min(.47,g*Math.pow(10,(cfg.ref-apDb)/20))};
+const ganho=()=>{const g=(cfg.vol/100)**2*.42;if(!cfg.fixo||apDb===null||cfg.ref===null)return g;return Math.min(.42,g*Math.pow(10,(cfg.ref-apDb)/20))};
 function toca(a,s,quando){const t=quando===undefined?a.c.currentTime:quando,m=mot(),x=cl(s.rpm/m.red,0,1),k=.035,S=(p,y)=>p.setTargetAtTime(y,t,k),b=cfg.brilho/100;
  const f=Math.max(1,s.rpm/120);S(a.o1.frequency,f);S(a.o2.frequency,f);
  S(a.g1.gain,.75-.35*s.thr);S(a.g2.gain,.15+.75*s.thr);
